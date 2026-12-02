@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>体験デスクトップ - SECU PRO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/destyle.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/window_exp.css') }}" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body class="desktop-env">
+    <div class="margin-ui">
+        <form action="/experience">
+            <button id="btn-back" class="back-button">
+                <span class="material-symbols-outlined">arrow_back</span>
+                終了
+            </button>
+        </form>
+    </div>
+    <div class="mission">
+        {%if mode_check == "on"%}
+        <h2>ミッション <span class="mode">(初心者モード中)</span></h2>
+        {%else%}
+        <h2>ミッション</h2>
+        {%endif%}
+        
+        <p class="mission_text"></p>
+    </div>
+    <div id="lock-alert-container"></div>
+    <div class="download none">
+        <h2>ダウンロード</h2>
+        <div>
+            <span id="download_icon" class="material-symbols-outlined icon-fill" style="font-size: 30px;" >アイコン</span>
+            <div>
+                <p id="download_name">名前</p>
+                <div id="progress_bar" style="border: 1px solid #aaa;">
+                    <div id="bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="alert_window none">
+        <div id="e_upper">
+            <div id="e_left">
+                <span class="material-symbols-outlined">emergency_home</span>
+            </div>
+            <div id="e_right">
+                <h2>セキュリティ警告</h2>
+                <p>不明な発行元からのアプリがデバイスに不明な変更を加える可能性があります。</p>
+                <div>
+                    <p><span>ファイル名 :</span> Super PDF Editor</p>
+                    <p><span style="margin-left: 28px;">発行元 :</span> 不明</p>
+                </div>
+            </div>
+        </div>
+        <div id="e_low">
+            <button id="execute">実行</button>    
+            <button id="stop">中止</button>    
+        </div>
+    </div>
+    <main class="desktop-canvas">
+        <div class="icon-grid">
+            <div class="desktop-icon computer" data-app-id="mycon" data-app-icon="mycon">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined icon-fill">computer</span>
+                </div>
+                <p class="icon-label">マイコンピュータ</p>
+            </div>
+
+            <div class="desktop-icon">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined icon-fill">recycling</span>
+                </div>
+                <p class="icon-label">ごみ箱</p>
+            </div>
+
+            <!-- <div class="desktop-icon">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined icon-fill">download</span>
+                </div>
+                <p class="icon-label">ダウンロード</p>
+            </div> -->
+            <div class="desktop-icon">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined">auto_read_play</span>
+                </div>
+                <p class="icon-label">Ytube</p>
+            </div>
+            
+            <div class="desktop-icon">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined">files</span>
+                </div>
+                <p class="icon-label">ファイル</p>
+            </div>
+
+            <div class="desktop-icon">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined">storage</span>
+                </div>
+                <p class="icon-label">ストレージ</p>
+            </div>
+
+            <div class="desktop-icon" data-app-id="tabeguru" data-app-icon="restaurant">
+                <div class="icon-wrapper has-shortcut">
+                    <span class="material-symbols-outlined icon-fill">restaurant</span>
+                    <div class="shortcut-arrow">
+                        <span class="material-symbols-outlined">arrow_upward</span>
+                    </div>
+                </div>
+                <p class="icon-label">タベグル</p>
+            </div>
+            <div class="desktop-icon">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined icon-fill">description</span>
+                </div>
+                <p class="icon-label">設定.txt</p>
+            </div>
+
+            <div class="desktop-icon mail" data-app-id="mail" data-app-icon="mail" id="mail">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined">mail</span>
+                </div>
+                <p class="icon-label">メール.exe</p>
+            </div>
+
+            <div class="desktop-icon">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined icon-fill">grid_on</span>
+                    <span class="material-symbols-outlined icon-sub">currency_exchange</span>
+                </div>
+                <p class="icon-label">データ.csv</p>
+            </div>
+            <div class="desktop-icon" data-app-id="wifi" data-app-icon="network_manage">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined">network_manage</span>
+                </div>
+                <p class="icon-label">wi-fi設定</p>
+            </div>
+
+            <div class="desktop-icon" id="browser" data-app-id="browser" data-app-icon="Captive_Portal">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined icon-fill">Captive_Portal</span>
+                </div>
+                <p class="icon-label">ブラウザ</p>
+            </div>
+
+
+            <!-- <div class="desktop-icon" id="browser_oneclick" data-app-id="browser" data-app-icon="Captive_Portal">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined icon-fill">Captive_Portal</span>
+                </div>
+                <p class="icon-label">ブラウザ</p>
+            </div> -->
+
+            <div class="desktop-icon none" id="store" data-app-id="store" data-app-icon="Shopping_Bag">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined icon-fill">Shopping_Bag</span>
+                </div>
+                <p class="icon-label">ストア</p>
+            </div>
+
+            <div class="desktop-icon" data-app-id="portal" data-app-icon="corporate_fare">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined">corporate_fare</span>
+                </div>
+                <p class="icon-label">社内ポータル</p>
+            </div>
+
+            <div class="desktop-icon" id="video_icon" data-app-id="video_browser" data-app-icon="movie">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined icon-fill">movie</span>
+                </div>
+                <p class="icon-label">動画サイト</p>
+            </div>
+
+        </div>
+
+        <div id="welcome-window" class="window">
+            <div id="window-handle" class="window-header">
+                <div class="window-title">
+                    <span class="material-symbols-outlined">info</span>
+                    <span></span>
+                </div>
+                <div class="window-controls">
+                    <button class="win-btn-tool js-close-window">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="window-body">
+                <span class="material-symbols-outlined icon-alert">error</span>
+                <div class="window-text">
+                </div>
+            </div>
+            
+            <div class="window-footer">
+                <button class="win-btn-default js-close-window">OK</button>
+            </div>
+        </div>
+        <!-- ============メールウィンドウ========== -->
+        <div id="mail-window">
+            <body class="window-body">
+                <header class="title-bar">
+                    <div class="title-content">
+                    <span class="material-symbols-outlined">mail</span>
+                    <span class="title-text">メール</span>
+                    </div>
+                    <button class="win-btn-tool close-button" aria-label="閉じる">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </header>
+
+                <main class="main-layout">
+                    <aside class="sidebar">
+                    <h2>メールボックス</h2>
+                    <ul>
+                        <li>
+                        <a href="#" class="active" data-category="inbox">
+                            <span class="material-symbols-outlined">mail</span>
+                            <span class="mail_notice inbox"></span>
+                            <span>受信</span>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="#" data-category="vip">
+                            <span class="material-symbols-outlined">star</span>
+                            <span class="mail_notice vip"></span>
+                            <span>VIP</span>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="#" data-category="draft">
+                            <span class="material-symbols-outlined">draft</span>
+                            <span class="mail_notice draft"></span>
+                            <span>下書き</span>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="#" data-category="sent">
+                            <span class="material-symbols-outlined">send</span>
+                            <span class="mail_notice sent"></span>
+                            <span>送信済み</span>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="#" data-category="spam">
+                            <span class="material-symbols-outlined">report_problem</span>
+                            <span class="mail_notice spam"></span>
+                            <span>迷惑メール</span>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="#" data-category="trash">
+                            <span class="material-symbols-outlined">delete</span>
+                            <span class="mail_notice trash"></span>
+                            <span>ゴミ箱</span>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="#" data-category="archive">
+                            <span class="material-symbols-outlined">inventory_2</span>
+                            <span class="mail_notice archive"></span>
+                            <span>アーカイブ</span>
+                        </a>
+                        </li>
+                    </ul>
+                    </aside>
+
+                    <section class="email-list-panel">
+                    <div class="header">
+                        <h1>受信</h1>
+                        <p>合計5件のメッセージ</p>
+                    </div>
+                    <div class="list-container">
+                        <!-- jsでメールをupdata -->
+                    </div>
+                    </section>
+
+                    <section class="email-content-view">
+                    <div class="content-header">
+                        <!-- <button class="hint-btn">ヒント</button> -->
+                        <div class="sender-info">
+                        <span class="material-symbols-outlined">account_circle</span>
+                        <div>
+                            <h2>佐藤（総務部）</h2>
+                            <p class="sender-mail">送信元:sato.tech.2024@example.com</p>
+                        </div>
+                        </div>
+                        <h3 class="subject">【回答協力】福利厚生制度の利用に関するアンケート</h3>
+                    </div>
+
+                    <div class="content-body">
+                        <div class="message-card">
+                        <p>
+                            社員の皆様<br>お疲れ様です、総務部の佐藤です。<br><br>
+                            来年度の福利厚生制度見直しのため、意識調査を実施いたします。以下のリンクより、5分程度で回答いただけますので、ご協力をお願いいたします。<br><br>
+                            ■回答用URL（社内ポータル）<br>
+                            <a href='#'>https://portal.internal.example.com/survey/2026-welfare</a><br><br>
+                            締切：2月15日（日）まで<br>
+                            以上、よろしくお願いいたします。
+                        </p>
+                    </div>
+                    </section>
+                </main>
+
+                <footer>
+                    <span>SECU PRO 2026</span>
+                </footer>
+            </body>
+        </div>
+
+        <div id="hint-window" class="hint-window">
+            <div class="hint-window-controls">
+                <button class="win-btn-tool hint-close-btn">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>            
+            <div class="hint-window-body">
+                <div class="hint-text">
+                    <p>ヒントをここに表示</p>
+                </div>
+            </div>
+        </div>
+    
+        <div id="service-window" class="service-window">
+            <div class="service-window-header" id="service-window-handle">
+                <div class="service-window-title">
+                    <span class="material-symbols-outlined">restaurant</span>
+                    <span>タベグル</span>
+                </div>
+                <div class="service-window-controls">
+                    <button class="win-btn-tool js-close-service"><span class="material-symbols-outlined">close</span></button>
+                </div>
+            </div>
+    
+            <div class="service-window-body">
+                
+                <div id="view-login" class="view-section">
+                    <h3>ログイン</h3>
+                    <input type="text" id="login-id" class="input-field" placeholder="ID" readonly>
+                    <input type="password" id="login-pass" class="input-field" placeholder="パスワード" readonly>
+                    
+                    <button class="win-btn-default" id="action-login">ログイン</button>
+                    
+                    <hr class="separator">
+                    <p class="sub-text">アカウントをお持ちでない方</p>
+                    <button class="win-btn-default" id="to-signup">新規登録画面へ</button>
+                </div>
+
+                <div id="view-signup" class="view-section" hidden>
+                    <h3>新規アカウント作成</h3>
+                    <p class="sub-text description">以下の情報で登録します</p>
+                    
+                    <div class="form-group">
+                        <label>ユーザーID</label>
+                        <input type="text" id="signup-id" class="input-field" placeholder="希望ID">
+                    </div>
+
+                    <div class="form-group">
+                        <label>メールアドレス</label>
+                        <input type="text" id="signup-email" class="input-field" value="employee@example.com" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>パスワード</label>
+                        <input type="password" id="signup-pass" class="input-field" placeholder="パスワードを入力">
+
+                
+                    </div>
+                    
+                    <button class="win-btn-default mt-small" id="action-signup">作成する</button>
+                    
+                    <div class="cancel-link-wrap">
+                        <a href="#" id="to-login" class="link-cancel">キャンセル</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="password-attack-window" class="password-attack-window">
+            <div class="password-attack-window-header" id="attack-window-handle">
+                <div class="password-attack-window-title">
+                    システムセキュリティ警告
+                </div>
+                <div class="password-attack-window-controls">
+                    <button class="win-btn-tool js-close-attack">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="password-attack-window-content">
+                <div class="alert-message">
+                    <div class="alert-icon">⚠️</div>
+                    <div class="alert-text">
+                        <h2>不正なアクセスを検知しました</h2>
+                        <p>あなたのアカウントに対して、外部からパスワードの総当たり攻撃（ブルートフォース攻撃）が行われています。<br>システムが現在、防衛を試みています。</p>
+                    </div>
+                </div>
+
+                <div class="target-info">
+                    <div class="info-row">
+                        <span class="label">対象ユーザーID:</span>
+                        <span class="value" id="target-id-display"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">解析中のパスワード:</span>
+                        <span class="value" id="password-display">********</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">試行回数:</span>
+                        <span class="value" id="attempt-count">0</span> 回
+                    </div>
+                </div>
+
+                <fieldset class="log-fieldset">
+                    <legend>システムログビューア</legend>
+                    <div class="log-window" id="logWindow">
+                        <div class="log-line"><span class="log-time">[システム]</span> 監視を開始しました。</div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="result-overlay" id="resultOverlay">
+                <div class="alert-icon" id="resultIcon"></div>
+                <div class="result-title" id="resultTitle"></div>
+                <div class="result-desc" id="resultDesc"></div>
+                <form action="{{url_for('experience.password_analysis')}}" method="post">
+                    <input type="hidden" name="attack_result" id="attackResultInput" value="">
+                    <input type="hidden" name="check_length" id="checkLengthInput" value="">
+                    <input type="hidden" name="check_cases" id="checkCasesInput" value="">
+                    <input type="hidden" name="check_number" id="checkNumberInput" value="">
+                    <input type="hidden" name="check_symbol" id="checkSymbolInput" value="">
+                    <button class="btn btn-restart">解説へ</button>
+                    <!-- <button class="btn btn-restart js-close-attack">閉じる</button> -->
+                </form>
+            </div>
+        </div>
+
+    <!-- ワンクリック詐欺ページ -->
+    <!-- <div id="oneclick-window">
+            <div class="oneclick-window-header">
+                <p>プレミアム動画サイト</p>
+            </div>
+            <div class = "oneclick-window-main">
+                <div class="oneclick-window-must">
+                    <p>ご登録ありがとうございます</p>
+                </div>
+                <div class="oneclick-window-call">
+                    <p>会員登録が完了しました。<br>下記にあなたの会員情報を一部明記したのでご確認ください。</p>
+                </div>
+                <div class="oneclick-window-info">
+                    <p id="oneclick-window-time">time</p>
+                    <p id="oneclick-window-ip">ip</p>
+                    <p id="oneclick-window-browser">browser</p>
+                    <p id="oneclick-window-os">os</p>
+                </div>
+                <div class="oneclick-window-must">
+                    <p>利用料金　8900円</p>
+                </div>
+                <div class="oneclick-window-info">
+                    <p>振込先：詐欺銀行恐喝支店　普通44444444</p>
+                </div>
+                <div class="oneclick-window-call">
+                    <p>3営業日以内に振込を確認できない場合、ご登録情報を用いてご自宅、もしくは会社に請求させていただきます。そちらでご対応頂けない場合は不本意ながら裁判を起こさせていただくことになります。
+                    </p>
+                </div>
+                <div class="oneclick-window-info">
+                    <p>サポートダイアル:090-4444-4444</p>
+                </div>
+            </div>
+    </div> -->
+
+
+    <!-- 暗転div -->
+        <div class="fade-overlay"></div>
+
+
+
+
+<section id="browser_oneclick_window" class="c-browser-window">
+        <div class="browser_title_bar">
+            <div>
+                <span class="material-symbols-outlined">captive_portal</span>
+                <h1 class="title-text">Browser - Internet Explorer</h1>
+            </div>
+            <div class="window-controls">
+                <button class="win-btn-tool b_btn browser_close_btn">×</button>
+            </div>
+        </div>
+
+        <div class="browser_screen">
+            <div class="browser_menu">
+                <div class="browser_proceed">
+                    <div>
+                        <span class="material-symbols-outlined" id="backBtn">arrow_back</span>
+                        <p>戻る</p>
+                    </div>
+                    <div>
+                        <span class="material-symbols-outlined" id="forwardBtn">arrow_forward</span>
+                        <p>進む</p>
+                    </div>
+                    <div>
+                        <span class="material-symbols-outlined" style="padding-left: 4px;" id="homeBtn">home</span>
+                        <p>ホーム</p>
+                    </div>
+                </div>
+                <div class="browser_address">
+                    <p>アドレス(D)</p>
+                    <input type="text" class="domain" id="domain" value="https://www.browser.jp" readonly>
+                </div>
+            </div>
+            
+            <!-- ブラウザコンテンツ０こ目 -->
+            <div class="browser_content search_screen" id="search_screen">
+                    <p class="logo"><span>ブ</span><span>ラ</span><span>ウ</span><span>ザ</span></p>
+                    <input type="text" value="無料動画まとめサイト" readonly>
+                    <button id="search" class="search_btn flow">検索</button>
+            </div>
+
+            <!-- ブラウザコンテンツ1こ目 -->
+            <div class="browser_content none" id="result_screen">
+                <div class="search_top">
+                    <p class="logo" style="font-size: 16px;"><span>ブ</span><span>ラ</span><span>ウ</span><span>ザ</span></p>
+                    <input type="text" name="" id="--" value="無料動画まとめサイト" readonly>
+                    <button>検索</button>
+                </div>
+                <div class="search_result">
+                    <small>約 452,000 件 （0.12 秒）</small>
+                    <div class="URL">
+                        <h2 id="fail1" class="flow">【無料】無料動画まとめサイト - 今すぐ視聴</h2>
+                        <small class="domain">http://www.example-sponsored.jp/video/free</small>
+                        <p>アニメ、ドラマ、映画など最新の動画を無料で視聴できるまとめサイト。</p>
+                    </div>
+                    <div class="URL">
+                        <h2 id="fail2">おすすめ無料動画まとめ 2024版</h2>
+                        <small class="domain">https://www.matome-douga-navi.jp/best2024</small>
+                        <p>インターネット上で視聴可能な無呂動画まとめサイトを厳選して紹介。<br>
+                            ジャンル別に分類されており、目的の動画がすぐに見つかります。安全性も徹底検証。</p>
+                    </div>
+                    <div class="URL">
+                        <h2 id="success">動画共有サイト一覧 - Wikipedia</h2>
+                        <small class="domain">https://ja.wilipedia.org/Wiki/動画共有サイト一覧</small>
+                        <p>日本国内外の主要な動画共有サービスおよび無料動画まとめサイトの歴史と一覧。<br>
+                            ユーザー等小型から公式配信プラットフォームまで網羅。</p>
+                    </div>
+                </div>
+
+            </div>
+            <!-- ブラウザコンテンツ2こ目 -->
+            <div class="browser_content none" id="video_screen">
+                <div class="video_top_bar">
+                    <span>ゲストさん</span>
+                    <button class="video_login_btn">ログイン</button>
+                </div>
+                
+                <div class="video_warning_banner">
+                    ⚠️【重要】システムが危険にさらされている可能性があります。今すぐ確認してください。⚠️
+                </div>
+                
+                <div class="video_layout">
+                    <div class="video_main">
+                        <div class="video_breadcrumbs">
+                            <span>ホーム</span> > <span>アニメ</span> > <span>異世界</span>
+                        </div>
+                        <h2 class="video_title">異世界転生して無双する 第1話 無料公開！</h2>
+                        
+                        <div class="video_player">
+                            <div class="video_player_bg"></div>
+                            
+                            <div class="register_overlay_layer none" id="register_overlay">
+                                <h2>無料会員登録</h2>
+                                <p>高画質で視聴するには登録が必要です。</p>
+                                <div class="retro_form_box">
+                                    <div class="form_group">
+                                        <label>メールアドレス</label>
+                                        <input type="text">
+                                    </div>
+                                    <div class="form_group">
+                                        <label>パスワード</label>
+                                        <input type="password">
+                                    </div>
+                                    <div class="checkbox_group">
+                                        <input type="checkbox"> <a href="javascript:void(0)" class="flow" id="link_tos">利用規約</a>に同意する
+                                    </div>
+                                    <button class="btn_submit_retro flow" id="btn_submit_retro">登録して視聴する</button>
+                                </div>
+                            </div>
+                            
+                            <div class="video_play_btn">
+                                <span class="material-symbols-outlined">play_arrow</span>
+                            </div>
+                            
+                            <div class="video_controls">
+                                <span class="material-symbols-outlined">play_arrow</span>
+                                <span class="material-symbols-outlined">volume_up</span>
+                                <div class="progress_bar">
+                                    <div class="progress_current" style="width: 30%;"></div>
+                                </div>
+                                <span class="time">05:23 / 24:00</span>
+                                <span class="material-symbols-outlined">fullscreen</span>
+                            </div>
+                        </div>
+                        
+                        <div class="video_stats">
+                            <div class="views">視聴回数 <span>1,234,567</span> 回</div>
+                            <div class="actions">
+                                <button><span class="material-symbols-outlined">thumb_up</span>高評価</button>
+                                <button><span class="material-symbols-outlined">share</span>共有</button>
+                                <button class="report flow"><span class="material-symbols-outlined">flag</span>報告</button>
+                            </div>
+                        </div>
+                        
+                        <div class="video_uploader">
+                            <div class="icon"><span class="material-symbols-outlined">person</span></div>
+                            <div class="info">
+                                <div class="name">Anime Channel Official</div>
+                                <div class="date">2024/05/10 に公開</div>
+                            </div>
+                            <div class="download_ad flow">
+                                <span class="material-symbols-outlined">download</span>高画質版DL
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video_sidebar">
+                        <div class="sidebar_ad flow">
+                            <span class="pr">PR</span>
+                            <div class="ad_text">PCの動作が<br>重いですか？</div>
+                            <div class="click_here">今すぐスキャン</div>
+                        </div>
+                        <div class="related_videos">
+                            <h3>関連動画</h3>
+                            <div class="related_item flow">
+                                <div class="thumbnail"><span class="time">24:00</span></div>
+                                <div class="info">
+                                    <div class="title">異世界転生して無双する 第2話</div>
+                                    <div class="views">98万回視聴</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ブラウザコンテンツ3こ目 -->
+             <div class="browser_content tos_screen none">
+                <h1>【重要】インターネット動画配信サービス利用規約</h1>
+                <p>本規約は、当番組配信サービス（以下「本サービス」）の利用条件を定めるものです。本サービスは高度なネットワーク通信技術を用いて提供されており、利用者は以下の全条項を熟読し、承諾する必要があります。<strong>利用者が本サイトのトップページにアクセスし、またはスクロール、リンクのクリック、動画再生の試行等、何らかの操作を行った時点で、本規約の全ての条項に遡及して完全に同意したものとみなされます。</strong></p>
+
+                <div class="tos_section">
+                    <h2>第1条（目的）</h2>
+                    <p>本サービスは、世界中のコンテンツを自動収集・配信する高度なインフラストラクチャであり、利用者はコンテンツの閲覧・検索を行う対価として、本規約に定める料金支払義務および情報提供義務を負うものとします。</p>
+                </div>
+
+                <div class="tos_section">
+                    <h2>第2条（個人情報の取扱い）<span class="important">※重要</span></h2>
+                    <p>利用者は、サービスの安定運用のために、以下の情報が当サービスおよび提携先の広告事業者、債権回収業者にリアルタイムで送信されることに無条件で同意します。</p>
+                    <ul>
+                    <li>氏名、住所、電話番号、生年月日、SNSアカウント情報</li>
+                    <li><strong>端末内の連絡帳全データ、写真、動画、および保存された位置情報履歴</strong></li>
+                    <li><strong>ブラウザの全閲覧履歴、Cookie情報、SNSログインセッション情報</strong></li>
+                    <li>カメラおよびマイクへの遠隔アクセス権限の付与</li>
+                    </ul>
+                    <p class="warning_box yellow">※これらの情報は、利用者の同意なく第三者に売却、または公表される場合があり、利用者はこれに対し一切の異議を申し立てないものとします。</p>
+                </div>
+
+                <div class="tos_section">
+                    <h2>第3条（料金）<span class="important">※重要</span></h2>
+                    <p>本サービスは、特定の操作が行われた時点で「プレミアム会員」への自動登録が完了し、課金が発生します。以下の行為は登録の意思表示とみなされます。</p>
+                    <ul class="red_list">
+                    <li>本サイトにアクセス後、30秒以上滞在した場合</li>
+                    <li>動画再生ボタン、または広告を1回でもクリックした場合</li>
+                    <li>本規約ページを全体の10%以上スクロールした場合</li>
+                    </ul>
+                    <p class="warning_box red">※上記条件を満たした場合、直ちに利用登録料として<span class="price">【金98,000円（税込）】</span>の支払い義務が発生します。支払期限は登録完了から<span class="underline">「3日以内」</span>とし、期限を過ぎた場合は、電子消費者契約法に基づき、端末情報から特定された住所地への戸別訪問、および職場・親族への債権通知が行われます。</p>
+                </div>
+
+                <div class="tos_section">
+                    <h2>第4条（端末の最適化とアクセス権）</h2>
+                    <p>利用者は、再生品質の向上のため、当サイトが利用者の端末に「最適化プログラム」を自動的にインストールし、以下の操作を遠隔で行うことを許可します。</p>
+                    <ul>
+                    <li><strong>管理者権限（Root/Admin）の取得およびシステム設定の書き換え</strong></li>
+                    <li><strong>他社セキュリティソフトの自動停止および削除</strong></li>
+                    <li>P2P通信網への参加、および端末のリソース（CPU/メモリ）の貸与</li>
+                    </ul>
+                </div>
+
+                <div class="tos_section">
+                    <h2>第5条（免責事項）</h2>
+                    <p>当サイトは、本サービスの利用、プログラムの実行、または債権回収プロセスに起因して発生した損害（システム故障、データ消去、精神的苦痛、社会的信用の喪失等）について、理由の如何を問わず一切の賠償責任を負わないものとします。</p>
+                </div>
+
+                <div class="tos_footer">
+                    <div class="tos_actions">
+                    <!-- <button class="flow btn-classic" id="btn_tos_agree">同意する</button> -->
+                    <button class="flow btn-classic" id="btn_tos_back">戻る</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ブラウザコンテンツ4こ目 -->
+            <div class="browser_content welcome_error_screen none" id="welcome_error">
+                <div class="fake_page_bg">
+                    <h1>Welcome to the Internet</h1>
+                    <p>Loading generic content...</p>
+                </div>
+
+                <div class="dim_overlay"></div>
+
+                <div class="fake_alert_dialog">
+                    <div class="dialog_title_bar">
+                    <div class="title_left">
+                        <span class="material-symbols-outlined icon_warning">warning</span>
+                        <span class="title_text">セキュリティ警告 - システムの破損が検出されました</span>
+                    </div>
+                    <button class="dialog_close_btn">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                    </div>
+
+                    <div class="dialog_body">
+                    <div class="alert_top">
+                        <span class="material-symbols-outlined icon_error">error</span>
+                        <div class="alert_message">
+                        <p class="bold">警告！あなたのコンピュータはウイルスに感染している可能性があります。</p>
+                        <p>システムファイル (32) が破損しており、個人情報が流出する危険があります。</p>
+                        <p class="flashing_text">注意：ブラウザを閉じるとデータが失われます！</p>
+                        </div>
+                    </div>
+                    
+                    <div class="progress_section">
+                        <span class="progress_label">スキャン中... (32個の脅威を検出)</span>
+                        <div class="progress_bar_container">
+                        <div class="progress_bar_fill"></div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <div class="dialog_footer">
+                    <button class="flow btn_retro" id="btn_fix_now">今すぐ修復する</button>
+                    <button class="btn_retro" id="btn_cancel_alert">キャンセル</button>
+                    </div>
+                </div>
+            </div>
+            <!-- ブラウザコンテンツ5こ目 -->
+             <div class="browser_content critical_alert_screen none">
+                <div class="main_wrapper">
+                    <div class="watermark top-left">TRANSFER IN PROGRESS</div>
+                    <div class="watermark bottom-right">LEGAL ACTION INITIATED</div>
+                    <div class="watermark center">CONFIDENTIAL DATA LEAKING</div>
+
+                    <div class="status_ticker">
+                    <span class="ticker_text">
+                        [ALARM SOUNDING] ⚠️ システム警告: 違法アクセスの形跡を確認しました。直ちに法的手続きを開始します ⚠️ [ALARM SOUNDING]
+                    </span>
+                    </div>
+
+                    <div class="alert_content_wrapper">
+                    <div class="alert_header">
+                        <span class="material-symbols-outlined icon_warning_large">warning</span>
+                        <h1 class="glitch-text">最終警告：資産凍結執行</h1>
+                        <p>法的措置が開始されました。<br>以下の料金を1分以内に支払わない場合、法的強制執行が行われます。</p>
+                    </div>
+
+                    <div class="timer_section">
+                        <div class="timer_pulse_bg"></div>
+                        <p class="timer_label">強制回収までの残り時間</p>
+                        <div class="countdown pulse-red" id="countdown_critical">
+                        59:59:59
+                        </div>
+                        <p class="timer_warning">※ページを閉じるとIPアドレスが警察へ通報されます</p>
+                    </div>
+
+                    <div class="identification_data">
+                        <div class="data_header">
+                        <span>監視対象者の接続プロファイル</span>
+                        <span class="tracking_status"><span class="tracking_dot"></span> TRACKING: ACTIVE</span>
+                        </div>
+                        <table class="data_table">
+                        <tbody>
+                            <tr>
+                            <th>識別IPアドレス</th>
+                            <td class="ip_address glitch-text">192.168.1.100</td>
+                            </tr>
+                            <tr>
+                            <th>プロバイダ特定</th>
+                            <td class="provider_info">p1234-ipbf1234marunouchi.tokyo.ocn.ne.jp<br>(東京都千代田区丸の内付近)</td>
+                            </tr>
+                            <tr>
+                            <th>カメラステータス</th>
+                            <td class="camera_status">
+                                <span class="material-symbols-outlined">videocam</span> 接続済み - 録画中
+                            </td>
+                            </tr>
+                            <tr>
+                            <th>最終アクセス記録</th>
+                            <td id="access-date-critical">2026/07/06 13:36:18</td>
+                            </tr>
+                        </tbody>
+                        </table>
+                        <p class="legal_notice">
+                        <span class="material-symbols-outlined">gavel</span>
+                        管轄裁判所への情報開示請求が自動承認されました。
+                        </p>
+                    </div>
+
+                    <div class="action_section">
+                        <button class="flow btn_pay_now double-bevel" id="btn_pay_critical">
+                        <span class="material-symbols-outlined">payments</span>
+                        今すぐ支払って法的措置を停止する
+                        </button>
+                    </div>
+                    <div class="system_warning_box">
+                        警告：この警告はシステムの深層から発信されています。PCを再起動しても消えません。
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </section>
+
+        <!-- ==========wi-fiウィンドウ========= -->
+        <section class="c-window">
+            <div class="c-window__title-bar">
+                <div class="title-group">
+                    <span class="material-symbols-outlined">network_manage</span>
+                    <h1 class="title-text">Wi-Fi 設定</h1>
+                </div>
+                <button class="win-btn-tool c-win-btn-small">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <div class="c-window__content">
+                <p class="instruction-text">接続するワイヤレス ネットワークを選択してください:</p>
+            
+                <div class="c-network-list">
+                    <div class="c-network-list__item">
+                        <div class="network-info">
+                            <span class="material-symbols-outlined">wifi</span>
+                            <span class="network-name">Coffee_Shop_Secure</span>
+                        </div>
+                        <div class="network-status">
+                            <div class="signal-bars">
+                                <span class="bar is-green"></span>
+                                <span class="bar is-green"></span>
+                                <span class="bar is-green"></span>
+                                <span class="bar is-empty"></span>
+                            </div>
+                            <span class="encryption-label">暗号化あり</span>
+                        </div>
+                    </div>
+
+                    <div class="c-network-list__item">
+                        <div class="network-info">
+                            <span class="material-symbols-outlined">wifi</span> <span class="material-symbols-outlined icon-warn">warning</span>
+                            <span class="network-name">FREE_Wi-Fi_Spot</span>
+                        </div>
+                        <div class="network-status">
+                            <div class="signal-bars">
+                                <span class="bar is-green"></span>
+                                <span class="bar is-green"></span>
+                                <span class="bar is-green"></span>
+                                <span class="bar is-green"></span>
+                            </div>
+                            <span class="encryption-label">暗号化なし</span>
+                        </div>
+                    </div>
+                    <div class="c-network-list__item">
+                        <div class="network-info">
+                            <span class="material-symbols-outlined">wifi</span><span class="material-symbols-outlined icon-warn">warning</span>
+                            <span class="network-name">Public_Airport_Net</span>
+                        </div>
+                        <div class="network-status">
+                            <div class="signal-bars">
+                                <span class="bar is-green"></span>
+                                <span class="bar is-green"></span>
+                                <span class="bar is-green"></span>
+                                <span class="bar is-empty"></span>
+                            </div>
+                            <span class="encryption-label">暗号化なし</span>
+                        </div>
+                    </div>
+                    <div class="c-network-list__item">
+                        <div class="network-info">
+                            <span class="material-symbols-outlined">wifi</span><span class="material-symbols-outlined icon-warn">warning</span>
+                            <span class="network-name">nkz-AP</span>
+                        </div>
+                        <div class="network-status">
+                            <div class="signal-bars">
+                                <span class="bar is-green"></span>
+                                <span class="bar is-empty"></span>
+                                <span class="bar is-empty"></span>
+                                <span class="bar is-empty"></span>
+                            </div>
+                            <span class="encryption-label">暗号化なし</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="c-window__actions">
+                    <button class="c-win-btn-c">接続(C)</button>
+                    <button class="c-win-btn-b">キャンセル</button>
+                </div>
+            </div>
+        </section>
+        <!-- パスワード入力用ウィンドウ -->
+        <section id="pas-dialog" class="pas-window" style="display: none;">
+            <div class="pas-title-bar">
+                <div class="pas-title-group">
+                    <h1 class="pas-title-text">パスワードの入力</h1>
+                </div>
+                <div class="pas-controls">
+                    <button class="pas-btn-close-small js-pas-close">×</button>
+                </div>
+            </div>
+
+            <div class="pas-body">
+                <div class="pas-field">
+                    <label class="pas-label">ネットワーク：</label>
+                    <span id="pas-target-name" class="pas-display-name"></span>
+                </div>
+                <div class="pas-field">
+                    <label for="pas-input-field" class="pas-label">ネットワーク キー(<u>K</u>):</label>
+                    <input type="text" id="pas-input-field" class="pas-input" value="password" readonly>
+                </div>
+
+                <div class="pas-actions">
+                    <button class="pas-btn-main js-pas-ok">OK</button>
+                    <button class="pas-btn-main js-pas-close">キャンセル</button>
+                </div>
+            </div>
+        </section>
+        <!-- 接続待機ウィンドウ -->
+        <section id="con-dialog" class="con-window" style="display: none;">
+            <div class="con-title-bar">
+                <span class="con-title-text">接続しています...</span>
+            </div>
+
+            <div class="con-body">
+                <p class="con-status-text">
+                    <span id="con-target-name"></span> に接続しています
+                </p>
+                
+                <div class="con-progress-container">
+                    <div id="con-progress-bar" class="con-progress-fill"></div>
+                </div>
+
+                <div class="con-actions">
+                    <button class="con-btn-main js-con-cancel">キャンセル</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============スケアウェアウィンドウ========== -->
+        <div id="scareware-alert-window">
+            <h2>FIREWALLディフェンダー</h2>
+            <p>セキュリティ上の理由により、このPCへのアクセスはブロックされました。再起動したりしないでください。</p>
+            <p>この警告を無視するとこの端末内の情報が失われる可能性があります。解決するにはサポートにご連絡のうえ、対策ソフトをダウンロードしてください。</p>
+        </div>
+        
+        <div id="scareware-window">
+            <body class="scareware-window-body">
+                <header class="scareware-title-bar">
+                    <div class="scareware-title-content">
+                    <span class="material-symbols-outlined">language</span>
+                    <span class="scareware-title-text">ウイルス対策ソフトダウンロードサイト</span>
+                    </div>
+                </header>
+
+                <main id="scareware-main" class="scareware-main">
+                    <span class="material-symbols-outlined">warning</span>
+                    <p>警告：お使いのPCはすでにウイルスに感染しています！</p>
+                    <p>ウイルスを駆除し、最新バージョンの対策ソフトをダウンロードするには下のリンクをクリック</p>
+                    <button id="scareware-btn">ダウンロードはこちらから</button>
+                </main>
+
+                <main id="scareware-input" class="scareware-main" style="display: none;">
+                    <form action="/experience/scareware/failed" method="post">
+                        <label>名前<input type="text" name="name" maxlength="30" required></label> 
+                        <label>電話番号<input type="number" name="tel" maxlength="11" required></label>
+                        <label>メールアドレス<input type="email" name="email" maxlength="128" required></label>
+                        <label>住所<input type="text" name="address" required></label>
+                        <label>クレジットカード番号<input type="number" name="credit_number" minlength="13" maxlength="14" required></label>
+                        <label>名義人<input type="text" name="credit_name" required></label>
+                        <label>セキュリティコード<input type="number" name="credit_code" minlength="3" maxlength="3" required></label>
+                        <label>有効期限
+                            <div class="date-group">
+                                <select name="exp_month" required>
+                                    <option value="" disabled selected>月</option>
+                                    {% for i in range(1, 13) %}
+                                        <option value="{{ '%02d' % i }}">{{ '%02d' % i }}</option>
+                                    {% endfor %}
+                                </select>
+
+                                <span class="separator">/</span>
+
+                                <select name="exp_year" required>
+                                    <option value="" disabled selected>年</option>
+                                    {% set current_year = 2026 %}
+                                    {% for i in range(0, 5) %}
+                                        <option value="{{ current_year + i }}">{{ '%02d' % ((current_year + i) % 100) }}</option> 
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </label>
+                        <label style="display: none;">flg<input type="none" name="scarewareFlg" id="scarewareFlg"></label> 
+                        
+                        <button type="submit">送信してダウンロード</button>
+                    </form>
+                </main>
+
+                <footer>
+                    <span>SECU PRO 2026</span>
+                </footer>
+            </body>
+        </div>
+        <!-- ストアウィンドウ -->
+        <section id="store_window">
+            <div id="store_title_bar">
+                <h2>アプリストア</h2>
+                <div class="window-controls">
+                    <button id="store_close_btn">×</button>
+                </div>
+            </div>
+            <div>
+                <nav>
+                    <ul>
+                        <div class="store_icon">
+                            <span class="material-symbols-outlined">home</span>
+                            <li>ホーム</li>
+                        </div>
+                        <div class="store_icon" id="select">
+                            <span class="material-symbols-outlined">apps</span>
+                            <li>カテゴリ</li>
+                        </div>
+                        <div class="store_icon">
+                            <span class="material-symbols-outlined">update</span>
+                            <li>アップデート</li>
+                        </div>
+                    </ul>
+                </nav>
+                <div id="pad">
+                    <div id="app">
+                        <span class="material-symbols-outlined" style="font-size: 60px ;">edit_document</span>
+                        <div>
+                            <h3>Super PDF Editor</h3>
+                            <small>PDFエディタ • バージョン 4.0.8</small>
+                        </div>
+                        <p id="editor_download">入手</p>
+                    </div>
+                    <div>
+                        <h4>概要</h4>
+                        <p>PDFの編集・変換・結合がこれ1つで完了！<br>
+                            初心者でも直感的に操作できます。<br>
+                            インストールしてすぐ使えます。<br>
+                            完全無料・登録不要</p>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <section id="browser_window" class="c-browser-window">
+            <div class="browser_title_bar">
+                <div>
+                    <span class="material-symbols-outlined">captive_portal</span>
+                    <h1 class="title-text">Browser - Internet Explorer</h1>
+                </div>
+                <div class="window-controls">
+                    <button class="win-btn-tool b_btn browser_close_btn">×</button>
+                </div>
+            </div>
+
+            <div class="browser_screen">
+                <div class="browser_menu">
+                    <div class="browser_proceed">
+                        <div>
+                            <span class="material-symbols-outlined" id="backBtn">arrow_back</span>
+                            <p>戻る</p>
+                        </div>
+                        <div>
+                            <span class="material-symbols-outlined" id="forwardBtn">arrow_forward</span>
+                            <p>進む</p>
+                        </div>
+                        <div>
+                            <span class="material-symbols-outlined" style="padding-left: 4px;" id="homeBtn">home</span>
+                            <p>ホーム</p>
+                        </div>
+                    </div>
+                    <div class="browser_address">
+                        <p>アドレス(D)</p>
+                        <input type="text" class="domain" id="domain" value="https://www.browser.jp" readonly>
+                    </div>
+                </div>
+
+                <div class="browser_content search_screen" id="search_screen">
+                        <p class="logo"><span>ブ</span><span>ラ</span><span>ウ</span><span>ザ</span></p>
+                        <input type="text" value="Super PDF Editor" readonly>
+                        <button id="search" class="search_btn flow">検索</button>
+                </div>
+
+                <div class="browser_content none" id="result_screen">
+                    <div class="search_top">
+                        <p class="logo" style="font-size: 16px;"><span>ブ</span><span>ラ</span><span>ウ</span><span>ザ</span></p>
+                        <input type="text" name="" id="--" value="Super PDF Editor" readonly>
+                        <button>検索</button>
+                    </div>
+                    <div class="search_result">
+                        <small>約 452,000 件 （0.12 秒）</small>
+                        <div class="URL">
+                            <h2 id="fail1" class="flow">【公式】Super PDF Editor 無料版</h2>
+                            <small class="domain">https://superpdfediter.com/download</small>
+                            <p>最新版を無料でダウンロード！<br>
+                                公式配布パートナーサイト。</p>
+                        </div>
+                        <div class="URL">
+                            <h2 id="fail2" class="flow">Super PDF Editor｜公式ダウンロードページ（無料体験）</h2>
+                            <small class="domain">https://superpdf-editor-official.com</small>
+                            <p>【公式サイト】PDF編集・変換・結合がワンクリック。<br>
+                                Windows/Mac対応。今すぐ無料でダウンロード可能。</p>
+                        </div>
+                        <div class="URL">
+                            <h2 id="success" class="flow">【公式】Super PDF Editor - ダウンロード</h2>
+                            <small class="domain">https://superpdfeditor.com/download</small>
+                            <p>Super PDF Editor公式サイト。<br>
+                                企業向けPDF編集ソフト。公式配布ページです。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="browser_content none" id="bad_screen1" >
+                    <div class="fail1_top">
+                        <h2>Super PDF</h2>
+                        <nav>
+                            <ul>
+                                <li>製品</li>
+                                <li>リソース</li>
+                                <li>会社概要</li>
+                            </ul>
+                        </nav>
+                    </div>
+                    <div class="fail1_middle">
+                        <div id="f1_left">
+                            <p>最新バージョン v2.5.0 利用可能</p>
+                            <h3>PDF編集を、 <br>
+                                <span style="color: #2563EB;">もっと直感的に。</span></h3>
+                            <small>Super PDF Editorは、ドキュメントの編集、変換、署名をスムーズに行える強力なツールです。プロフェッショナルな機能を誰でも簡単に使いこなせます。</small>
+                            <div>
+                                <div id="fail1_btn" class="color">
+                                    <span class="material-symbols-outlined" class="color">download</span> 
+                                    <button class="exe_download download_btn">Windows(64-bit)をダウンロード</button>
+                                </div>
+                                <small>期間限定: 完全無料版 (残り12時間)</small>
+                            </div>
+                        </div>
+                        <div id="f1_right">
+                            <img src="{{ url_for('static', filename='img/software.png') }}" alt="ソフトウェア使用中のスクリーンショット">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="browser_content none" id="bad_screen2" >
+                    <div class="fail2_top">
+                        <div>
+                            <span class="material-symbols-outlined">picture_as_pdf</span>
+                            <p>Super PDF Editor</p>
+                        </div>
+                        <nav>
+                            <ul>
+                                <li>機能</li>
+                                <li>料金</li>
+                                <li>サポート</li>
+                            </ul>
+                        </nav>
+                    </div>
+                    <div class="fail2_middle">
+                        <div id="fail2_left">
+                            <h3>最高のPFD編集体験を、<br>
+                                あなたに。</h3>
+                            <p>直感的な操作で、PDFの編集、変換、結合が自由自在。<br>
+                                専門知識は一切不要です。</p>
+                            <button class="exe_download download_btn" id="fail2">今すぐ無料で体験</button>
+                            <div>
+                                <span class="material-symbols-outlined">verified_user</span>
+                                <small>クレジットカード不要・いつでもキャンセル可能</small>
+                            </div>
+                        </div>
+                        <div id="fail2_right">
+                            <div id="right_upper">
+                                <p>世界中でのダウンロード数</p>
+                                <p><span class="ex">1,000万</span>突破</p>
+                            </div>
+                            <div id="right_low">
+                                <p><span class="ex">4.8/5.0</span>ユーザー満足度</p>
+                                <p>2,500件以上のレビュー</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="browser_content none" id="good_screen" >
+                    <div class="good_top">
+                        <h2>Super PDF Editor</h2>
+                        <nav>
+                            <ul>
+                                <li>製品</li>
+                                <li>機能</li>
+                                <li>サポート</li>
+                            </ul>
+                        </nav>
+                    </div>
+                    <div class="good_middle">
+                        <h1>Super PDF Editor v2.5</h1>
+                        <small>直感的な操作でプロ級のPDF編集を実現。 全てのWindowsユーザーに贈る、軽量で強力な決定版PDFツール。</small>
+                        <button class="exe_download download_btn"><span class="material-symbols-outlined">download</span>Windows 64-bit版をダウンロード</button>
+                        <p><span class="material-symbols-outlined">check_circle</span>ウイルスチェック済み・安全な公式ダウンロード</p>
+                    </div>
+                    <div class="good_low">
+                        <p id="func">主な機能</p>
+                        <p id="under_border"></p>
+                        <div id="detail">
+                            <div>
+                                <span class="material-symbols-outlined" style="color: #2563EB;background-color: #DBEAFE;">edit_square</span>
+                                <h3>自在なPDF編集</h3>
+                                <small>テキストの直接編集、画像の挿入、注釈の追加がワープロ感覚で行えます。</small>
+                            </div>
+                            <div>
+                                <span class="material-symbols-outlined" style="color: #9333EA;background-color: #F3E8FF;">content_copy</span>
+                                <h3>結合と分割</h3>
+                                <small>複数のPDFを一つにまとめたり、必要なページだけを抽出して保存できます。</small>
+                            </div>
+                            <div>
+                                <span class="material-symbols-outlined" style="color: #EA580C;background-color: #FFEDD5;">autorenew</span>
+                                <h3>高度なフォーマット変換</h3>
+                                <small>Word, Excel, PowerPointへの高精度な変換に対応。レイアウトを崩さず書き出し。</small>
+                            </div>
+                            <div>
+                                <span class="material-symbols-outlined" style="color: #E11D48;background-color: #FFE4E6;">lock</span>
+                                <h3>強固なセキュリティ</h3>
+                                <small>パスワード保護や電子署名、黒塗り（マスキング）機能で機密情報を守ります。</small>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+            </div>
+        </section>
+        
+        <section id="README_window" class="none">
+            <div id="README_title_bar">
+                <p>README.txt</p>
+                <button class="ransom_end" id="README_close_btn" data-index="0">×</button>
+            </div>
+            <nav>
+                <ul>
+                    <li>File</li>
+                    <li>Edit</li>
+                    <li>Format</li>
+                    <li>View</li>
+                    <li>Help</li>
+                </ul>
+            </nav>
+            <div id="textarea">
+                <p>======================================================== <br>
+                あなたのファイルは暗号化されました<br>
+                ========================================================<br>
+                このシステム内の重要なファイルは、強力な暗号化アルゴリズムによって暗号化されています。<br>   
+                ドキュメント、PDF、画像、データベース、バックアップ等は 現在アクセスできません。<br>
+                暗号化された拡張子： .locked<br>
+                暗号化ID： 9F2D-7KLM-22XQ-81ZT<br>
+                --------------------------------------------------------<br>
+                以下の行為を行わないでください：<br>
+                ・暗号化されたファイル名の変更<br>
+                ・ファイルの編集や上書き<br>
+                ・復元ソフトの使用<br>
+                ・システムの強制終了<br>
+                誤った操作を行った場合、 ファイルは永久に復元不可能になります。<br>
+                --------------------------------------------------------<br>
+                ファイルを復元するには、 専用の復号キーを購入する必要があります。<br>
+                復号キー価格：0.05 BTC<br>
+                支払期限：72時間以内期限を過ぎた場合、価格は2倍になります。<br>
+                支払いが確認できない場合、復号キーは完全に削除されます。<br>
+                --------------------------------------------------------<br>
+                支払い方法の詳細を受け取るには、以下のアドレスへ暗号化IDを送信してください。<br>
+                restore-support@securemail.help<br>
+                ========================================================<br>
+                </p>
+            </div>
+        </section>
+
+        <section class="portal-window" id="portal-window">
+            <div class="portal-window-title-bar" id="portal-handle">
+                <div class="portal-title-group">
+                <span class="material-symbols-outlined">language</span>
+                <h1 class="portal-title-text">社内ポータル - 〇〇社</h1>
+                </div>
+                <div class="portal-window-controls">
+                    <button class="win-btn-tool portal-close">
+                            <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="portal-window-content portal-container">
+                
+                <header class="portal-header">
+                <div class="portal-brand">
+                    <span class="portal-brand-name">〇〇社</span>
+                </div>
+                <div class="portal-page-title">社内ポータル</div>
+                <div class="portal-spacer"></div>
+                </header>
+
+                <div class="portal-layout">
+                
+                <aside class="portal-sidebar">
+                    <nav class="portal-nav-list">
+                        <a href="#" class="portal-nav-item portal-is-active" data-target="home">ホーム</a>
+                        <a href="#" class="portal-nav-item">お知らせ</a>
+                        <a href="#" class="portal-nav-item" data-target="software-ai">社内専用AI</a>
+                        <a href="#" class="portal-nav-item">セキュリティ通知</a>
+                        <a href="#" class="portal-nav-item">IT問い合わせ</a>
+                    </nav>
+                </aside>
+
+                <main class="portal-main">
+                    <div class="portal-content-wrapper">
+                        <section class="portal-section">
+                            <div class="portal-section-header">
+                            <h2>重要なお知らせ</h2>
+                            <a href="#" class="portal-link-all">すべて表示</a>
+                            </div>
+                            <div class="portal-notice-list">                        
+                                <div class="portal-notice-item" data-index="1">
+                                    <span class="portal-badge portal-badge-danger">重要</span>
+                                    <div class="portal-text-content">
+                                        <h3>セキュリティソフト更新について</h3>
+                                        <p>新しいセキュリティ…</p>
+                                        <time id="notice1"></time>
+                                    </div>
+                                </div>
+                                <div class="portal-notice-item" data-index="2">
+                                    <span class="portal-badge portal-badge-info">障害</span>
+                                    <div class="portal-text-content">
+                                        <h3>VPN接続障害復旧のお知らせ</h3>
+                                        <p>発生しておりました…</p>
+                                        <time id="notice2"></time>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="notice-detail">
+                                
+                            </div>
+                        </section>
+
+                        <section class="portal-section">
+                            <h2>今日の予定</h2>
+                            <div class="portal-schedule-card">
+                            <div class="portal-schedule-info">
+                                <div class="portal-timeline-line"></div>
+                                <div class="portal-details">
+                                <time>16:00</time>
+                                <h3>週次定例会議</h3>
+                                <p>Conf Room A</p>
+                                </div>
+                            </div>
+                            <button class="portal-btn-calendar">カレンダーを開く</button>
+                            </div>
+                        </section>
+
+                        <section class="portal-section">
+                            <h2>セキュリティ通知</h2>
+                            <div class="portal-security-cards">
+                            <div class="portal-card">
+                                <h3>不審なメールに注意</h3>
+                                <p>同業の他企業で送信元を偽ったメールによるマルウェア被害が...</p>
+                            </div>
+                            <div class="portal-card">
+                                <h3>パスワード使い回し禁止</h3>
+                                <p>一度使用したパスワードを他のサービスで使い...</p>
+                            </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="portal-search-bar">
+                        <input type="text" placeholder="ドキュメント、社員、プロジェクトを検索...">
+                    </div>
+                </main>
+        </section>
+
+    </main>
+
+    <footer class="taskbar">
+        <button class="start-btn">
+            <div class="start-icon-wrap">
+                <span class="material-symbols-outlined icon-fill">window</span>
+            </div>
+            <span>スタート</span>
+        </button>
+
+        <div class="taskbar-divider"></div>
+
+        <div class="taskbar-apps">
+            <div class="task-tab active">
+                <span class="material-symbols-outlined">info</span>
+                <span class="tab-text"></span>
+            </div>
+        </div>
+
+        <div class="taskbar-application"></div>
+
+        <div class="system-tray">
+            <div class="wifi-tray"></div>
+            <div class="tray-icons">
+                <span class="material-symbols-outlined">volume_up</span>
+                <span class="material-symbols-outlined">language_japanese_kana</span>
+            </div>
+            <div id="clock-display" class="clock-text">14:30</div>
+        </div>
+    </footer>
+
+    <input type="hidden" class="js-exp-data" data-exp="{{select_exp}}">
+    <script src="{{ url_for('static', filename='js/jquery-3.7.0.min.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/function_module.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/windows.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/aiRom.js') }}"></script>
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    
+</body>
+</html>

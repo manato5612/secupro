@@ -1,0 +1,334 @@
+/* html ,.content-card{
+  scrollbar-gutter: stable;
+  } */
+  
+  
+  html,body{
+    font-size: 62.5%;
+    color: #0D0033;
+    line-height: 1.6;
+    font-weight: 400;
+    background-color: #FFFCED;
+    min-height: 100vh;
+    font-family: "Zen Kaku Gothic New", sans-serif;
+    font-style: normal;
+} 
+
+h1{
+    width: 100%;
+    margin-top: 30px;
+    /* margin-bottom: 40px; */
+    font-size: 4.6rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+p,li,th,td,ul,details,summary,label,input,a,button,select,option{
+    font-size: 1.8rem;
+}
+
+header{
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 55px 15px 80px;
+    border-bottom: 3px solid #5789E8;
+    min-height: 100px;
+}
+
+header img {
+    height: 70px;
+    width: auto;
+}
+
+header a {
+    color: #5789E8;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background-color: transparent;
+    color: #5789E8;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.arrow {
+    font-size: 12px;
+    margin-left: 5px;
+    color: #5789E8;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000;
+    border-radius: 5px;
+}
+
+.dropdown-content a {
+    color: #0D0033;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+.show {
+    display: block;
+}
+
+main{
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 120px 20px 120px;
+    /* min-height: 90vh; */
+    min-height: calc(100vh - 130px);
+}
+
+
+
+.back{
+    color: #67C74C;
+}
+
+.back .material-symbols-outlined {
+    font-size: 1.8rem;
+    vertical-align: middle;
+}
+
+.select {
+    color: #67C74C;
+    align-self: flex-end; 
+}
+
+.select .material-symbols-outlined {
+    font-size: 1.8rem;
+    vertical-align: middle;
+}
+
+section {
+    background-color: rgba(87, 137, 232, 0.15);
+    border-radius: 20px;
+    margin-top: 50px;
+    padding: 50px 160px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 150px;
+}
+
+.intro-group {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+}
+
+.warning-wrapper {
+    color: #EC5B13;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+    gap: 30px;
+}
+.warning-wrapper .material-symbols-outlined {
+    font-size: 3.0rem;
+    margin-top: 5px;
+}
+.text-wapper {
+    flex: 1;
+}
+.warning-text {
+    font-size: 1.6rem;
+    line-height: 1.4;
+}
+
+.start {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 800px;
+    max-width: 100%;
+    text-align: center;
+    border: 3px solid #5789E8;
+    background-color: #fff;
+    padding: 10px 80px;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #5789E8;
+    border-radius: 10px;
+}
+
+p {
+    margin-bottom: 0;
+    align-self: flex-start; 
+}
+
+/* ログイン確認モーダル */
+.modal-title {
+    font-size: 2.4rem;
+    color: #0D0033;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+.modal-text {
+    font-size: 2.0rem;
+    color: #0D0033;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+.modal-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.btn-login {
+    display: block;
+    padding: 12px;
+    background-color: #5789E8;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 2.0rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn-login:hover {
+    background-color: #4f78c6;
+}
+.btn-guest {
+    display: block;
+    padding: 12px;
+    background-color: #eee;
+    color: #0D0033;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 2.0rem;
+    font-weight: bold;
+    border: 2px solid #757575;
+    transition: 0.3s;
+}
+.btn-guest:hover {
+    background-color: #BFBFBF;
+}
+.no-show-label {
+    display: block;
+    font-size: 1.6rem;
+    color: #0D0033;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+.no-show-label input[type="checkbox"] {
+    margin-right: 10px;
+    transform: scale(1.5);
+    vertical-align: middle;
+}
+
+footer {
+    text-align: center;
+    padding: 5px;
+    background-color: #5789E8;
+    color: #fff;
+    font-size: 1.0rem;
+    min-height: 30px;
+}
+
+.select_a {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* パネル全体のスタイル */
+.modeSwitch {
+  position: relative;
+  left: calc(85vw - 320px);
+  top: calc(10vh - 27px);
+  z-index: 90;
+  width: 320px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box; /* パディングによる幅のズレを防止 */
+}
+
+.modeSwitch h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1c1c1e;
+}
+
+/* 初心者モードスイッチ本体 */
+.modeSwitch .ios-switch {
+  position: relative;
+  display: inline-block;
+  width: 51px;
+  height: 31px;
+}
+
+.modeSwitch .ios-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.modeSwitch .ios-switch .modeSlider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #e9e9ea;
+  transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 34px;
+}
+
+/* ノブ（丸い部分） */
+.modeSwitch .ios-switch .modeSlider::before {
+  content: "";
+  position: absolute;
+  height: 27px;
+  width: 27px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* チェックされた（ON）時の動作 */
+.modeSwitch .ios-switch input:checked + .modeSlider {
+  background-color: #34c759;
+}
+
+.modeSwitch .ios-switch input:checked + .modeSlider::before {
+  transform: translateX(20px);
+}

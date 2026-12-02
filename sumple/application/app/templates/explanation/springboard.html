@@ -1,0 +1,54 @@
+{% extends "explanation_base.html" %}
+
+{% block title %}詐欺代行オレオレ - SECU PRO{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/explanation_springboard.css')}}">
+{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('explanation.springboard')}}" class="back">詐欺代行オレオレ<span class="material-symbols-outlined" id="springboard-symbol"></span></a>
+
+<h1>詐欺代行オレオレ</h1>
+<h2 class="attack_name">踏み台攻撃</h2>
+<section id="first_explanation">
+    <div class="explanation_image">
+        <div class="image-box">
+            <img id="image1" src="{{ url_for('static',filename='img/polices.png')}}" alt="警察官">
+            <img id="image2" src="{{ url_for('static',filename='img/springboard_bubble.png')}}" alt="迷惑電話の容疑">
+        </div>
+        
+        <button id="btn">身に覚えがない</button>
+    </div>
+    <div class="explanation_text">
+        <a href="#" id="read_explanation">解説を読む</a>
+        <p>警察が突然あなたの家にやってきます。</p>
+    </div>
+</section>
+
+<section id="next_explanation" style="display: none;">
+    <div id="next_explanation_text">
+        <p>警察の記録に残っていたのは、すでに家の中に侵入して隠れている泥棒が知らないうちにあなたの電話番号からあなたの電話帳に載っている人に向けて電話をかけていた記録でした。</p>
+        <p>泥棒はあなたの財布を盗むよりも、『あなたの名前（電話番号）』を使って悪いことをする方が、自分たちの足がつきにくいので好都合なのです。</p>
+    </div>
+    <div class="img-center">
+        <img src="{{ url_for('static',filename='img/springboard.png')}}" alt="屋根裏部屋から電話する泥棒">
+    </div>
+
+    <div id="measure">
+        <h3><span class="material-symbols-outlined">shield</span> 対策として</h3>
+        <ol>
+            <li><span class="material-symbols-outlined">check_circle</span> 家の中の隠れられる場所をなくしましょう。(システムアップデート)</li>
+            <li><span class="material-symbols-outlined">check_circle</span> 電話をかける回数がいつもより多くなったら電話をかけられないように設定しましょう。<br>(ウイルス対策ソフトの導入)</li>
+            <li><span class="material-symbols-outlined">check_circle</span> 被害に気が付いたら電話をかけられないようにしましょう。(機内モードにし、ネットワークに接続しないようにする)</li>
+        </ol>
+    </div>
+    
+    <div class="explanation_box">
+    <a href="{{ url_for('explanation.explanation_detail',target_id='step_stool')}}" class="detail_explanation">用語解説</a>
+    <a href="{{ url_for('explanation.explanation')}}" class="select_explanation">選択画面へ</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/explanation_springboard.js') }}"></script>{% endblock %}

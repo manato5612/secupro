@@ -1,0 +1,177 @@
+/* =========================================
+   1. 共通・ベース設定
+   ========================================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+}
+
+/* =========================================
+   2. シミュレーション画面（左右レイアウト）
+   ========================================= */
+.main-content {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+}
+
+/* 左側：ビジュアルエリア */
+.visual-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 60%;
+    height: 510px;
+}
+
+.image-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.image-container{
+    max-height: 85%;
+}
+
+/* ボタンコンテナ */
+.dual-button-container {
+    margin-top: 25px;
+    width: 100%;
+    text-align: center;
+}
+
+/* ボタンの基本デザイン */
+.choice-btn, .next-hagaki-scene-btn, .next-huutou-scene-btn, .last-scene-btn {
+    background-color: #fff;
+    border: 2px solid #67C74C;
+    color: #67C74C;
+    padding: 10px 80px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+    width: 100%;
+    max-width: 320px;
+    font-size: 14px;
+    text-align: center;
+}
+
+
+.choice-btn:hover, .next-hagaki-scene-btn:hover, .next-huutou-scene-btn:hover, .last-scene-btn:hover {
+    background-color: #EEFFE0;
+}
+
+/* 右側：テキストボックス */
+.text-box {
+    height: 510px;
+    width: 40%;
+    background-color: rgba(178, 255, 157, 0.35);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0;
+    padding: 20px;
+}
+
+.text-box a {
+    text-align: right;
+    color: #67C74C;
+    position: absolute;
+    top: 25px;
+    right: 25px;
+}
+
+/* 「説明を読む」ラベル */
+.box-label {
+    text-align: right;
+    color: #67C74C;
+    position: absolute;
+    top: 25px;
+    right: 25px;
+}
+
+#scenario-text {
+    text-align: center;
+    width: 90%;
+}
+
+/* =========================================
+   3. アニメーション画面（投函シーン）
+   ========================================= */
+.animation-container {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    height: 500px;
+    margin: 0 auto;
+    background-color: transparent;
+}
+
+#moving-postcard {
+    position: absolute;
+    left: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 250px;
+    z-index: 2;
+}
+
+#target-post {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 350px;
+    z-index: 1;
+}
+
+/* =========================================
+   4. 最終解説画面（中央寄せボックス）
+   ========================================= */
+
+/* 最終画面のボタンを右下へ */
+.final-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+/* 「選択へ戻る」ボタン */
+.final-footer .action-btn {
+    background-color: #fff;
+    border: 2px solid #a5c1ff;
+    color: #4a90e2;
+    padding: 15px 120px;
+    border-radius: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.final-footer .action-btn:hover {
+    background-color: #f0f5ff;
+    border-color: #4a90e2;
+}
+
+/* 最終解説画面のテキストスタイル */
+.final-text-container {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+    color: #333;
+}
+
+
+.final-text-container p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}

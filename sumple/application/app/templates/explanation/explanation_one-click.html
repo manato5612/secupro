@@ -1,0 +1,58 @@
+{% extends 'explanation_base.html' %}
+
+{% block title %}一寸先は闇 - SECU PRO{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/explanation_one-click.css')}}">
+{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('explanation.one_click')}}" class="back">一寸先は闇<span class="material-symbols-outlined" id="oneclick-symbol"></span></a>
+<h1 class="story-title">一寸先は闇</h1>
+<h2 class="attack_name">ワンクリック詐欺</h2>
+
+<div id="game-screen" class="main-content">
+    <div class="visual-area">
+        <div class="image-container">
+            <img id="main-image" src="{{ url_for('static', filename='img/one_click_1.png') }}" alt="状況画像">
+        </div>
+        <div class="button-container">
+            <button id="next-btn" class="action-btn">インターホン越しに応答</button>
+        </div>
+    </div>
+    
+    <div class="text-box">
+        <a href="#" id="box-label">解説を読む</a>
+        <div id="scenario-text">
+            <p>ある日突然インターホンが鳴りました。<br>
+            インターホンを見てみるといかにもセールスマンの見た目をした人がいました。</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script>
+    // 画像パスをオブジェクトで管理
+    const imagePaths = {
+        step1: "{{ url_for('static', filename='img/one_click_1.png') }}",
+        step2: "{{ url_for('static', filename='img/one_click_2.png') }}",
+        step3: "{{ url_for('static', filename='img/one_click_3.png') }}",
+        step4: "{{ url_for('static', filename='img/one_click_4.png') }}",
+        step5: "{{ url_for('static', filename='img/one_click_5.png') }}",
+        bill1: "{{ url_for('static', filename='img/one_click_6.png') }}"
+    };
+    const Back_Url = "{{ url_for('explanation.explanation') }}";
+    const Detail_Url = "{{ url_for('explanation.explanation_detail',target_id='oneclick')}}"
+
+    //　ページ読み込み時に全画像をブラウザのキャッシュに入れる
+    $(window).on('load', function() {
+        Object.values(imagePaths).forEach(src => {
+            const img = new Image();
+            img.src = src;
+        });
+    });
+</script>
+<script src="{{ url_for('static', filename='js/explanation_one-click.js') }}"></script>
+{% endblock %}

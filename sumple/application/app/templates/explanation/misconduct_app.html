@@ -1,0 +1,59 @@
+{% extends 'explanation_base.html' %}
+
+{% block title %}筒抜け - SECU PRO{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/explanation_one-click.css')}}">
+{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('explanation.misconduct_app')}}" class="back">筒抜け<span class="material-symbols-outlined" id="misconduct-symbol"></span></a>
+<h1 class="story-title">筒抜け</h1>
+<h2 class="attack_name">不正アプリ</h2>
+
+<div id="game-screen" class="main-content">
+    <div class="visual-area">
+        <div class="image-container">
+            <img id="main-image" src="{{ url_for('static', filename='img/misconduct_app/Nosmile_Contractor.png') }}" alt="状況画像">
+        </div>
+        <div class="button-container">
+            <button id="next-btn" class="action-btn">インターホン越しに応答</button>
+        </div>
+    </div>
+    
+    <div class="text-box">
+        <a href="#" id="box-label">解説を読む</a>
+        <div id="scenario-text">
+            <p>ある日突然インターホンが鳴りました。<br>
+            インターホンを見てみると業者のような人がいました。</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script>
+    //　画像パスをオブジェクトで管理
+    const imagePaths = {
+        Smile: "{{ url_for('static', filename='img/misconduct_app/Smile_Contractor.png') }}",
+        Nosmile: "{{ url_for('static', filename='img/misconduct_app/Nosmile_Contractor.png') }}",
+        Key_please: "{{ url_for('static', filename='img/misconduct_app/Key_Please_Contractor.png') }}",
+        Chest: "{{ url_for('static', filename='img/misconduct_app/Chest_Contractor.png') }}"
+    };
+    const Back_Url = "{{ url_for('explanation.explanation') }}";
+    const Detail_Url = "{{ url_for('explanation.explanation_detail',target_id='misconduct')}}"
+
+    // ページ読み込み時に全画像をブラウザのキャッシュに入れる
+    $(window).on('load', function() {
+        Object.values(imagePaths).forEach(src => {
+            const img = new Image();
+            img.src = src;
+        });
+    });
+</script>
+<script src="{{ url_for('static', filename='js/explanation_misconduct_app.js') }}"></script>
+{% endblock %}
+
+

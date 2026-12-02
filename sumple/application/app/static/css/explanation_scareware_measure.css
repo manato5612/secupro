@@ -1,0 +1,136 @@
+/* 全体レイアウト */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+    
+}
+
+.main-title {
+    font-size: 42px;
+    color: #0b0b3b;
+    margin-bottom: 5px;
+}
+
+.attack_name {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.en-title {
+    font-size: 0.7em;
+    color: #666;
+}
+
+/* テキスト部分 */
+.explanation-main-text {
+    text-align: left;
+    line-height: 1.8;
+    font-size: 18px;
+    color: #222;
+    margin-bottom: 40px;
+}
+
+.highlight-text {
+    color: #64bc4c;
+    font-weight: bold;
+    margin-top: 30px;
+    font-size: 18px;
+}
+
+/* ボタンとリンク */
+.back-link {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.back-link a {
+    text-decoration: none;
+    color: #5c7ca4;
+}
+
+.btn-detail {
+    display: inline-block;
+    padding: 12px 40px;
+    border: 1px solid #4a90e2;
+    color: #4a90e2;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-detail:hover {
+    background-color: #4a90e2;
+    color: white;
+}
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 42px;
+    color: #0b0b3b;
+    margin-bottom: 10px;
+}
+
+.attack_name {
+    font-size: 24px;
+    margin-bottom: 40px;
+}
+
+#first_explanation {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* 左側：画像エリア */
+.explanation_image {
+    flex: 1;
+    min-width: 300px;
+}
+
+.image-box img {
+    max-width: 100%;
+    height: auto;
+}
+
+.action-button {
+    margin-top: 20px;
+    padding: 12px 60px;
+    background-color: #e8ffd9;
+    border: 2px solid #64bc4c;
+    border-radius: 10px;
+    color: #4a8c38;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 右側：テキストパネル（画像2枚目の色に変更） */
+.explanation_text {
+    flex: 1;
+    min-width: 350px;
+    background-color: #e2f9d3;
+    padding: 40px;
+    border-radius: 30px;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sentence_p {
+    margin: auto 0;
+}
+
+#important{
+    font-weight: bold;
+    color: #65C14F;
+}

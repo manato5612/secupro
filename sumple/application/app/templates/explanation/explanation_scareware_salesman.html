@@ -1,0 +1,48 @@
+{% extends "explanation_base.html" %}
+
+{% block title %}脅し商法被害 - SECU PRO{% endblock %}
+
+{% block styles %}
+{% endblock %}
+
+{% block content %}
+    <a href="{{ url_for('explanation.scareware')}}" class="back">脅し商法被害<span class="material-symbols-outlined" id="scareware-symbol"></span></a>
+    <h1>脅し商法被害</h1>
+    <h2 class="attack_name">スケアウェア</h2>
+    <section id="first_explanation">
+        <div class="explanation_image">
+            <img id="image_before" src="{{ url_for('static', filename='img/salesman_smile.png') }}" alt="怪しい人物">
+            <button id="next_screen">怖いので購入する</button>
+        </div>
+
+        <div class="explanation_text">
+            <a href="#" id="read_explanation">説明を読む</a>
+            <p>「あなたの家のドアヤバイですよ！！」最近空き巣被害が多発していて、このドアだと破られてしまいますと焦らせ、「今すぐ我が社のドアを購入してください！」と脅し文句を言ってきて、買わせようとしてきました。</p>
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const actionBtn = document.getElementById('next_screen');
+    const readLink = document.getElementById('read_explanation');
+
+    // 遷移先のURLを取得
+    const nextUrl = "{{ url_for('explanation.scareware_measure') }}";
+
+    // 「説明を読む」をクリックした時
+    readLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = nextUrl;
+    });
+
+    // 「外に出て確認」ボタンをクリックした時
+    actionBtn.addEventListener('click', () => {
+        alert('購入が完了しました...');
+        window.location.href = nextUrl;
+    });
+});
+</script>
+{% endblock %}

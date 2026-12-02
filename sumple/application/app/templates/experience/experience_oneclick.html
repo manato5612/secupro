@@ -1,0 +1,100 @@
+{% extends 'experience/experience_explain_base.html' %}
+
+{% block title %}診断結果 - ワンクリック詐欺 - SECU PRO{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/experience_oneclick.css') }}">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="analysis-wrapper">
+	<div class="result-card">
+		<div class="bg-blob blob-red"></div>
+		<div class="bg-blob blob-blue"></div>
+
+		<div class="card-content">
+			<div class="badge-wrapper">
+				<span class="status-badge">
+					解説
+				</span>
+			</div>
+
+			<div class="title-wrapper">
+				<h1 class="card-title">
+					診断結果：
+					{% if result == 'failed' %}
+					<span class="text-highlight">あなたはワンクリック詐欺メールを見抜けませんでした</span>
+					{% else %}
+					<span class="text-highlight success">あなたはワンクリック詐欺メールを見抜けました</span>
+					{% endif %}
+				</h1>
+				<div class="title-underline {% if result != 'failed' %}success{% endif %}"></div>
+			</div>
+
+			<div class="info-box">
+				{% if result == 'failed' %}
+				<p class="description-text">
+					あなたはワンクリック詐欺ページを開いてしまいました。<br>
+					ワンクリック詐欺はページを開くように誘導し、ページを開くとIPアドレスなどのネットワークから入手できる情報や振込期限、法的処置などの言葉を使って脅してきます。<br>
+					ワンクリック詐欺ページはクリックしただけでは何も出来ず、会員登録もされないので無視してサイトを閉じましょう。
+				</p>
+				{% else %}
+				<p class="description-text">
+					ワンクリック詐欺を回避することが出来ました。<br>
+					ワンクリック詐欺ページはクリックしただけで会員登録はされないので無視してサイトを閉じましょう。
+				</p>
+
+				{% endif %}
+
+				{% if result == 'failed' %}
+				<ul class="checklist">
+					<li class="check-item">
+						<span class="material-icons-round">report_problem</span>
+						<span class="check-text">身に覚えのない会員登録</span>
+					</li>
+					<li class="check-item">
+						<span class="material-icons-round">report_problem</span>
+						<span class="check-text">詐欺師と接触させようとしてくる誘導</span>
+					</li>
+					<li class="check-item">
+						<span class="material-icons-round">report_problem</span>
+						<span class="check-text">不安を煽る文章</span>
+					</li>
+					<li class="check-item">
+						<span class="material-icons-round">security</span>
+						<span class="check-text">ページを開いてしまっても直ぐに閉じる</span>
+					</li>
+				</ul>
+				{% else %}
+				<ul class="checklist">
+					<li class="check-item">
+						<span class="material-icons check-icon">check_circle</span>
+						<span class="check-text">身に覚えのない会員登録</span>
+					</li>
+					<li class="check-item">
+						<span class="material-icons check-icon">check_circle</span>
+						<span class="check-text">詐欺師と接触させようとしてくる誘導</span>
+					</li>
+					<li class="check-item">
+						<span class="material-icons check-icon">check_circle</span>
+						<span class="check-text">ページを開いてしまっても直ぐに閉じる</span>
+					</li>
+				</ul>
+				{% endif %}
+
+			</div>
+		</div>
+		<div class="action-buttons">
+			<a class="btn btn-learn" href="{{ url_for('explanation.one_click')}}">
+				<span class="material-icons btn-icon">school</span>
+				対策方法を学習する
+			</a>
+			<a class="btn btn-explore" href="{{ url_for('experience.index')}}"> <span
+					class="material-icons btn-icon">explore</span>
+				スタート画面へ戻る
+			</a>
+		</div>
+	</div>
+</div>
+{% endblock %}

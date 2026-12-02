@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/destyle.css')}}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/experience_explain_common.css')}}">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <header>
+        {% if result=='failed' or result=='fail' %}
+            <a href="{{ url_for('index')}}"><img src="{{ url_for('static',filename='img/burning_secupro.png')}}" alt="SECUPROのロゴ"></a>
+        {% else %}
+            <a href="{{ url_for('index')}}"><img src="{{ url_for('static',filename='img/secupro_blue.png')}}" alt="SECUPROのロゴ"></a>
+        {% endif %}
+            <nav>
+            {% if session.get("name") %}
+                <div class="dropdown">
+                    <button onclick="toggleDropdown()" class="dropbtn">
+                        {{ session.get("name") }} さん <span class="arrow">▼</span>
+                    </button>
+                    
+                    <div id="userDropdown" class="dropdown-content">
+                        <a href="{{ url_for('auth.logout')}}" class="logout-link">ログアウト</a>
+                    </div>
+                </div>
+            {% else %}
+                <a href="{{ url_for('auth.login_form', next=request.path) }}">ログイン</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {% if result in ['failed', 'fail'] %}
+        <span class="material-icons" id="evaluation_fail">close</span>
+        <p class="flow">流れ解説</p>
+        <h1>診断結果: <span id="highlight_fail" class="highlight">{% block evaluation_fail %}{% endblock %}</span></h1>
+        <p id="detail">{% block detail_fail %}{% endblock %}</p>
+
+        {% elif result == 'warning' %}
+        <span class="material-icons" id="evaluation_warning">warning</span>
+        <p class="flow">流れ解説</p>
+        <h1>診断結果: <span id="highlight_warning" class="highlight">{% block evaluation_warning %}{% endblock %}</span></h1>
+        <p id="detail">{% block detail_warning %}{% endblock %}</p>
+        {% else %}
+        <span class="material-icons" id="evaluation_success">check</span>
+        <p class="flow">流れ解説</p>
+        <h1>診断結果: <span id="highlight_success" class="highlight">{% block evaluation_success %}{% endblock %}</span></h1>
+        <p id="detail">{% block detail_success %}{% endblock %}</p>
+        {% endif %}
+        
+        <section id="explanation">
+         
+            <div class="hero">
+                {% for image in images %}
+                <img class="slide {% if loop.first %}active{% endif %}" src="{{ url_for('static', filename='img/slide/' ~ image) }}" alt="">
+                {% endfor %}
+            </div>
+            <div id="flgs">
+                {% for check in checks %}
+                    <div class="flg">    
+                        {% if check.result %}
+                        <span class="flg_success material-icons">check_circle</span>
+                        {% else %}
+                        <span class="flg_fail material-icons">cancel</span>
+                        {% endif %}
+                        <div>
+                            <p>{{check.title}}</p>
+                            <small>{{check.detail}}</small>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        <section id="summary">
+            <h2>まとめ: {% block summary %}{% endblock %}</h2>
+            <div>
+                <div id="LEFT">
+                    <p class="blue">{% block blue_L%}{% endblock %}</p>
+                    <ul>
+                        {% block white_L %}{% endblock %}
+                    </ul>
+                </div>
+                <div id="RIGHT">
+                    <p>{% block white_R %}{% endblock %}</p>
+                    <small class="blue">{% block blue_R %}{% endblock %}</small>
+                </div>
+            </div>
+        </section>
+        <div class="action-buttons">
+                <a class="btn btn-learn" href="{{ url_for('explanation.' ~ self.explanation_link()) }}">
+                    <span class="material-icons btn-icon">school</span>
+                    対策方法を学習する
+                </a>
+                <a class="btn btn-explore" href="{{ url_for('experience.index')}}"> <span
+                        class="material-icons btn-icon">explore</span>
+                    スタート画面へ戻る
+                </a>
+            </div>
+    </main>
+    <footer>
+        <small>SECU PRO 2026</small>
+    </footer>
+    <script>
+        function toggleDropdown() {
+            document.getElementById("userDropdown").classList.toggle("show");
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.dropbtn') && !event.target.matches('.dropbtn *')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+
+        // スライドショーの処理
+        const slides = document.querySelectorAll(".slide");
+        let current = 0;
+
+        setInterval(() => {
+            slides[current].classList.remove("active");
+            current = (current + 1) % slides.length;
+            slides[current].classList.add("active");
+        }, 5000);
+    </script>
+</body>
+</html>

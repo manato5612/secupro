@@ -1,0 +1,75 @@
+{% extends 'experience/experience_explain_base.html' %}
+
+{% block title %}診断結果 - wi-fi盗聴 - SECU PRO{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/malfEnd.css') }}">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="analysis-wrapper">
+  <div class="result-card">
+    <div class="bg-blob blob-red"></div>
+    <div class="bg-blob blob-blue"></div>
+
+    <div class="card-content">
+      <div class="badge-wrapper">
+        <span class="status-badge">
+          解説
+        </span>
+      </div>
+
+      <div class="title-wrapper">
+        <h1 class="card-title">
+          診断結果：
+          {% if result == 'fail' %}
+          <span class="text-highlight">あなたのメールアドレスが漏洩しました</span>
+          {% else %}
+          <span class="text-highlight success">あなたのメールアドレスは守られました</span>
+          {% endif %}
+        </h1>
+        <div class="title-underline {% if result != 'fail' %}success{% endif %}"></div>
+      </div>
+
+      <div class="info-box">
+        {% if result == 'fail' %}
+        <p class="description-text">
+          公衆wifiの中には、通信が暗号化されず、情報が読み取れてしまうものがあります。暗号化されていないアクセスポイントに接続してしまった結果、メールアドレスがわたってしまい、詐欺メールが送信されてしましました。
+        </p>
+        {% else %}
+        <p class="description-text">
+          公衆wifiの中には、通信が暗号化されず、情報が読み取れてしまうものがあります。しかし、あなたは暗号化された安全なSSIDを選択し、接続先をしっかり確認しました。その結果、メールアドレスは保護され、安全にインターネットを利用できました。
+        </p>
+        {% endif %}
+
+        {% if result == 'fail' %}
+        <ul class="checklist">
+          <li class="check-item">
+            <span class="material-icons-round">info</span>
+            <span class="check-text">暗号化されたものとよく似たSSIDを語っているものもあるので接続する時にはしっかり確認しましょう。</span>
+        </ul>
+        {% else %}
+        <ul class="checklist">
+          <li class="check-item">
+            <span class="material-icons check-icon">check_circle</span>
+            <span class="check-text">暗号化されたものとよく似たSSIDを語っているものもあるので、ひき引き続き行動しましょう。</span>
+          </li>
+        {% endif %}
+      </div>
+
+      <div class="action-buttons">
+        <a class="btn btn-learn" href="{{ url_for('explanation.eavesdropping')}}">
+          <span class="material-icons btn-icon">school</span>
+          対策方法を学習する
+        </a>
+        <a class="btn btn-explore" href="{{ url_for('experience.index')}}"> <span
+            class="material-icons btn-icon">explore</span>
+          スタート画面へ戻る
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

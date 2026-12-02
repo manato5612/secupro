@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>用語解説 - SECU PRO</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/destyle.css')}}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/explanation_detail.css')}}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <a href="{{ url_for('index')}}"><img src="{{ url_for('static',filename='img/secupro.png')}}" alt="SECU PRO" class="logo-icon"></a>
+        </div>
+        {% if session.get("name") %}
+        <div class="dropdown">
+            <button onclick="toggleDropdown()" class="dropbtn">
+                {{ session.get("name") }} さん <span class="arrow">▼</span>
+            </button>
+
+            <div id="userDropdown" class="dropdown-content">
+                <a href="{{ url_for('auth.logout')}}" class="logout-link">ログアウト</a>
+            </div>
+        </div>
+        {% else %}
+        <a href="{{ url_for('auth.login_form', next=request.path) }}" class="login-link">ログイン</a>
+        {% endif %}
+    </header>
+
+    <main class="main-container">
+        <div class="top-controls">
+            <div class="url_list">
+            <a href="{{ url_for('explanation.explanation')}}" class="back">解説一覧画面 <span class="material-symbols-outlined">arrow_forward_ios</span></a>
+            <a href="{{ url_for('explanation.explanation')}}" class="back" id="history-url"><span class="material-symbols-outlined" id="history-symbol"></span></a>
+            </div>
+            <div class="select-container">
+                <label for="attack-selector">解説をジャンプ：</label>
+                <select name="attack-selector" id="attack-selector">
+                    <option value="" selected>＞－－－項目を選択ーーー＜</option>
+                    <option value="drive_by">ドライブバイダウンロード</option>
+                    <option value="fishing">フィッシング</option>
+                    <option value="step_stool">踏み台</option>
+                    <option value="password">パスワード解析</option>
+                    <option value="oneclick">ワンクリック詐欺</option>
+                    <option value="scareware">スケアウェア</option>
+                    <option value="eavesdropping">Wi-Fi盗聴</option>                    
+                    <option value="misconduct">不正アプリ</option>                    
+                </select>
+            </div>
+        </div>
+
+        <div class="accordion-container">
+        
+            <details class="accordion-item" id="drive_by"> <summary class="main-title">ドライブバイダウンロード</summary>
+                <div class="description-text">
+                    <p>サイトを閲覧しただけで不正プログラムがダウンロードされる攻撃をドライブバイダウンロードと言います。</p>
+                    <p>これまでの攻撃は『URLクリックする』などのきっかけがありましたが、この攻撃は『ただサイトを見ただけ』でウイルスに感染します。</p>
+                    <p>その結果、個人情報を抜かれたり、他の端末へ感染を広げる踏み台とされる可能性があります。</p>
+                    
+                </div>
+            </details>
+
+            <details class="accordion-item" id="fishing">
+                <summary class="main-title">フィッシングメール</summary>
+                <div class="description-text">
+                    <p>フィッシングメールとは、実在する有名な会社（銀行、クレジットカード会社、ショッピングサイトなど）を装った偽メールを送り、偽のサイトへ誘導して、ID・パスワード・クレジットカード番号などを盗み取る攻撃です</p>
+                    <p>フィッシングメールの主な手口「24時間以内に」「アカウントが停止されます」「不正アクセスを検知しました」といった言葉で緊急性を示し、不安をあおってきます。</p>
+                    <p>実在する有名な会社のロゴ、文章の書き方、メールのデザインをそのままコピーし、見た目だけでは本物か偽物か判断できないようにしてきます</p>
+                </div>
+            </details>
+
+            <details class="accordion-item" id="step_stool">
+                <summary class="main-title">踏み台攻撃</summary>
+                <div class="description-text">
+                    <p>あなたのパソコンをウイルスに感染させて乗っ取り、ほかの人や企業への攻撃をあなたがやったようにみせるのが踏み台攻撃です。</p>
+                    <p>攻撃元の特定を難しくするため、ログを残さないなど、足跡を消す工作をします。</p>
+                    <p>これにより、所有者が知らないうちに犯罪に加担させられ、加害者とみなされてしまうリスクもあります。</p>
+                </div>
+            </details>
+
+            <details class="accordion-item" id="password">
+                <summary class="main-title">パスワード解析</summary>
+                <div class="description-text">
+                    <p>パスワード解析とはパスワードとIDを不正に入手することです。</p>
+                    <p>不正に入手したパスワードとIDを用いてアカウントの乗っ取りや個人情報の抜き取りが行われます。</p>
+                    <p>パスワード解析には代表的なものとしてブルートフォース攻撃、ディクショナリ攻撃、パスワードリスト攻撃などが挙げられます。</p>
+                    <br>
+                    <p>1.ブルートフォース攻撃（総当たり攻撃）</p>
+                    <p>「下手な鉄砲も数撃ちゃ当たる」を地で書く、最も原始的かつ確実な手法です。</p>
+                    <p>仕組みは使える文字（数字、英大文字・小文字、記号）のあらゆる組み合わせを、「aaaa」「aaab」...と順番にすべて試します</p>
+                    <p>パスワードの長さが短いと人間の思いつかないような文字の組み合わせでも短時間で解析されてしまいます。</p>
+                    <p>パスワードが長くても複雑なものでも、時間さえかければ理論上は必ず突破できますが、解析に膨大な時間（数百年単位など）が必要になります。</p>
+                    <br>
+                    <p>2. ディクショナリ攻撃（辞書攻撃）</p>
+                    <p>「よく使われる単語」を優先的に狙う、効率重視の手法です。</p>
+                    <p>仕組みは辞書に載っている単語や、人名、ペットの名前、あるいは「password」「123456」といったよくある単語のリスト（辞書）を使って試行します。</p>
+                    <p>ブルートフォースのように無意味な文字列を試さないため、人間が思いつきそうなパスワードを設定している場合は短時間で解析されてしまいます。</p>
+                    <br>
+                    <p>3. パスワードリスト攻撃（リスト型攻撃）</p>
+                    <p>「パスワードの使い回し」を逆手に取った、非常に成功率の高い手法です</p>
+                    <p>仕組みはどこか他のサービスから流出したIDとパスワードのリストを入手し、それを使って別のサイトへログインを試みます。</p>
+                    <p>本物のパスワードでログインを試みるため、システムの防御をすり抜けやすく、複数のサイトで同じパスワードを使っているユーザーは攻撃を防ぐことが出来ません。</p>
+                </div>
+            </details>
+
+            <details class="accordion-item" id="oneclick">
+                <summary class="main-title">ワンクリック詐欺</summary>
+                <div class="description-text">
+                    <p>ワンクリック詐欺とは、広告やサイトをクリックしただけで「登録が完了しました」「料金を支払ってください」などと突然請求してくるネット詐欺です。
+                    実際にはクリックだけで契約が成立することはなく、相手が表示してくる“法的措置”“家族に連絡”といった強い言葉もすべて不安をあおるためのハッタリに過ぎません。
+                    個人情報を入力したり連絡したりしなければ実害はないため、画面が出ても落ち着いて閉じて無視しましょう。</p>
+                </div>
+            </details>
+
+            <details class="accordion-item" id="scareware">
+                <summary class="main-title">スケアウェア</summary>
+                <div class="description-text">
+                    <p>スケアウェアとは、「ウイルスに感染しました！」「このままだとデータが消えます！」などの、派手で焦らせる警告が
+                    画面に出てくるタイプのウイルスやウェブページのことです。よくあるスケアウェアは広告やサイトをクリックしただけ
+                    で、派手で焦らせる警告が画面に出てくるタイプです。この警告は警察のロゴや有名企業の名前を勝手に使っているため
+                    本物っぽく見えるように作られており、「今すぐこのソフトを買って対処してください」や「ここに個人情報を入力して
+                    ください」と誘導して、お金や情報をだまし取るのが目的です。実際にはウイルスに感染していないので落ち着いてwebページを閉じましょう</p>
+                </div>
+            </details>
+
+            <details class="accordion-item" id="eavesdropping">
+                <summary class="main-title">Wi-Fi盗聴</summary>
+                <div class="description-text">
+                    <p>Wi‑Fi盗聴とは、同じネットワークにつないでいる第三者が、あなたの通信内容をこっそり読み取ってしまう行為のことです。
+                        特に、暗号化されていないフリーWi‑Fiでは、送受信している情報がそのまま見えてしまう可能性があり、
+                        ログイン情報やメッセージなどが悪用される危険もあります。カフェや駅などで提供されるWi‑Fiは便利ですが、
+                        セキュリティが十分でない場合もあるため、暗号化方式がしっかりしたWi‑Fiを選ぶことや、
+                        必要に応じてVPN(通信を暗号化して安全にする仕組み)を利用するなど、日頃から安全を意識して使うことが大切です。</p>
+                </div>
+            </details>
+
+            <details class="accordion-item" id="misconduct">
+                <summary class="main-title">不正アプリ</summary>
+                <div class="description-text">
+                    <p>不正アプリとは、見た目は普通でも裏で個人情報を盗み取ったり、勝手に操作を行ったりする危険なアプリのことです。
+                        特に公式ストア以外から入手したアプリは注意が必要ですが、スマートフォンでも今後は「スマホ新法」の施行によって、
+                        AppleやGoogle以外のアプリストアも利用できるようになるため、より慎重な判断が求められます。
+                        アプリのインストールの際は提供元やレビューを確認し、必要に応じてセキュリティアプリ（不正な動作を検知して守る仕組み）を使うなど、
+                        日頃から安全を意識してスマホを利用することが大切です。</p>
+                </div>
+            </details>
+            
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        SECU PRO 2026
+    </footer>
+    <script src="{{ url_for('static', filename='js/jquery-3.7.0.min.js') }}"></script>
+    <!-- <script>
+        const selector = document.getElementById('attack-selector');
+        const allDetails = document.querySelectorAll('.accordion-item');
+
+        selector.addEventListener('change', function() {
+            const selectedId = this.value;
+
+            // 一旦すべてのアコーディオンを閉じる（スッキリさせるため）
+            allDetails.forEach(detail => {
+                detail.open = false;
+            });
+
+            if (selectedId) {
+                // 選択されたIDを持つ要素を取得
+                const targetDetail = document.getElementById(selectedId);
+                
+                if (targetDetail) {
+                    // アコーディオンを開く
+                    targetDetail.open = true;
+                    
+                    // その場所まで画面をスムーズにスクロールさせる
+                    targetDetail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    </script> -->
+
+    <script>
+        // 必要な要素の取得
+        const selector = document.getElementById('attack-selector');
+        const allDetails = document.querySelectorAll('.accordion-item');
+
+        const history_url =document.getElementById("history-url");
+        const history_symbol =document.getElementById("history-symbol");
+
+        /**
+        * 指定されたIDのアコーディオンを開き、それ以外を閉じる共通関数
+        */
+        function toggleAccordion(targetId) {
+            if (!targetId) return;
+
+            allDetails.forEach(detail => {
+                if (detail.id === targetId) {
+                    detail.open = true; //
+                    
+                    // 画面をその項目の位置までスムーズに移動させる
+                    setTimeout(() => {
+                        detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 150); 
+                } else {
+                    // 選ばれていないものは閉じる
+                    detail.open = false; 
+                }
+            });
+        }
+
+        // セレクトボックスで選んだとき
+        selector.addEventListener('change', function() {
+            const selectedId = this.value;
+            toggleAccordion(selectedId);
+        });
+
+        // 別ページからリンクで飛んできたとき
+        window.addEventListener('load', () => {
+            // URLの末尾から「#」を除いた文字列を取得
+            const hashId = window.location.hash.replace('#', '');
+
+            //パンくずリスト作成
+            if (hashId == "drive_by"){
+                history_url.setAttribute("href","{{ url_for('explanation.drivebydownload')}}");
+                history_url.textContent="知らぬ間に被害 ";
+            }else if (hashId == "fishing"){
+                history_url.setAttribute("href","{{ url_for('explanation.phishing')}}");
+                history_url.textContent="呪いのメール ";
+            }else if (hashId == "step_stool"){
+                history_url.setAttribute("href","{{ url_for('explanation.springboard')}}");
+                history_url.textContent="詐欺代行オレオレ ";
+            }else if (hashId == "password"){
+                history_url.setAttribute("href","{{ url_for('explanation.password_analysis')}}");
+                history_url.textContent="パスワード解析 ";
+            }else if (hashId == "oneclick"){
+                history_url.setAttribute("href","{{ url_for('explanation.one_click')}}");
+                history_url.textContent="一寸先は闇 ";
+            }else if (hashId == "eavesdropping"){
+                history_url.setAttribute("href","{{ url_for('explanation.eavesdropping')}}");
+                history_url.textContent="盗み聞き ";
+            }else if (hashId == "misconduct"){
+                history_url.setAttribute("href","{{ url_for('explanation.misconduct_app')}}");
+                history_url.textContent="筒抜け ";
+            }else if (hashId == "scareware"){
+                history_url.setAttribute("href","{{ url_for('explanation.scareware')}}");
+                history_url.textContent="脅し商法被害 ";
+            }else if (hashId == "none"){
+            }
+
+
+            if (hashId) {
+                // パンくずリストシンボル作成
+                if (hashId != "none"){
+                    const span = document.createElement('span');
+                    span.className="material-symbols-outlined"
+                    span.textContent = 'arrow_forward_ios';
+                    history_url.appendChild(span);
+                }
+                
+                // アコーディオンを開く
+                toggleAccordion(hashId);
+                // セレクトボックスの表示もURLに合わせて更新する
+                selector.value = hashId;
+            }
+        });
+
+        function toggleDropdown() {
+            document.getElementById("userDropdown").classList.toggle("show");
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.dropbtn') && !event.target.matches('.dropbtn *')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>

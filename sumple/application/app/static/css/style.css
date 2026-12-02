@@ -1,0 +1,956 @@
+@charset "UTF-8";
+body.desktop-env {
+  margin: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
+  background-color: #bfbfbf;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  -webkit-font-smoothing: none;
+}
+
+.desktop-canvas {
+  flex: 1;
+  position: relative;
+  background-color: #007f80;
+  padding: 8px;
+}
+
+.icon-grid {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  height: 100%;
+  gap: 24px 8px;
+  align-content: flex-start;
+}
+
+.desktop-icon {
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+.desktop-icon .icon-wrapper {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-bottom: 4px;
+}
+.desktop-icon .icon-wrapper span {
+  color: white;
+  font-size: 36px;
+}
+.desktop-icon .icon-wrapper.has-shortcut .shortcut-arrow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: white;
+  border: 1px solid black;
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.desktop-icon .icon-wrapper.has-shortcut .shortcut-arrow span {
+  color: black;
+  font-size: 10px;
+  font-weight: bold;
+  transform: rotate(45deg);
+}
+.desktop-icon .icon-wrapper .icon-sub {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  font-size: 18px;
+  color: #34d399;
+  font-weight: bold;
+}
+.desktop-icon .icon-label {
+  color: white;
+  font-size: 12px;
+  text-align: center;
+  padding: 2px 4px;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.7);
+}
+.desktop-icon .icon-label.is-selected {
+  background-color: #000080;
+  border: 1px dotted rgba(255, 255, 255, 0.5);
+  text-shadow: none;
+}
+
+.window {
+  position: absolute;
+  top: 15%;
+  left: 30%;
+  width: 380px;
+  background-color: #bfbfbf;
+  box-shadow: inset 1px 1px #dfdfdf, inset 2px 2px #ffffff, inset -1px -1px #808080, inset -2px -2px #404040;
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+.window .window-header {
+  background-color: #000080;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  color: white;
+  cursor: move;
+}
+.window .window-header .window-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.window .window-header .window-title span {
+  font-size: 16px;
+  font-weight: bold;
+}
+.window .window-body {
+  padding: 24px 16px;
+  display: flex;
+  gap: 20px;
+}
+.window .window-body .icon-alert {
+  color: #dc2626;
+  font-size: 48px;
+}
+.window .window-body .window-text p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: black;
+  margin: 0;
+}
+.window .window-footer {
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.win-btn-default {
+  box-shadow: inset 1px 1px #dfdfdf, inset 2px 2px #ffffff, inset -1px -1px #808080, inset -2px -2px #404040;
+  background: #bfbfbf;
+  border: none;
+  padding: 4px 32px;
+  font-weight: bold;
+}
+.win-btn-default:active {
+  box-shadow: inset 1px 1px #404040, inset 2px 2px #808080, inset -1px -1px #dfdfdf, inset -2px -2px #ffffff;
+  transform: translate(1px, 1px);
+}
+
+.win-btn-tool {
+  box-shadow: inset 1px 1px #dfdfdf, inset 2px 2px #ffffff, inset -1px -1px #808080, inset -2px -2px #404040;
+  background: #bfbfbf;
+  border: none;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.win-btn-tool span {
+  font-size: 14px;
+  font-weight: bold;
+}
+.win-btn-tool:active {
+  box-shadow: inset 1px 1px #404040, inset 2px 2px #808080, inset -1px -1px #dfdfdf, inset -2px -2px #ffffff;
+}
+
+.taskbar {
+  height: 42px;
+  background-color: #bfbfbf;
+  border-top: 2px solid white;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  z-index: 50;
+}
+.taskbar .start-btn {
+  box-shadow: inset 1px 1px #dfdfdf, inset 2px 2px #ffffff, inset -1px -1px #808080, inset -2px -2px #404040;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px 0 4px;
+  height: 32px;
+  border: none;
+  font-weight: bold;
+}
+.taskbar .start-btn:active {
+  box-shadow: inset 1px 1px #404040, inset 2px 2px #808080, inset -1px -1px #dfdfdf, inset -2px -2px #ffffff;
+}
+.taskbar .start-btn .start-icon-wrap {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.taskbar .taskbar-divider {
+  width: 2px;
+  height: 28px;
+  background: #808080;
+  border-right: 1px solid white;
+  margin: 0 6px;
+}
+.taskbar .task-tab {
+  box-shadow: inset 1px 1px #404040, inset 2px 2px #808080, inset -1px -1px #dfdfdf, inset -2px -2px #ffffff;
+  height: 28px;
+  width: 160px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  background: repeating-linear-gradient(45deg, #d4d4d4, #d4d4d4 2px, #e0e0e0 2px, #e0e0e0 4px);
+}
+.taskbar .task-tab .tab-text {
+  font-size: 12px;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.taskbar .system-tray {
+  box-shadow: inset 1px 1px #404040, inset 2px 2px #808080, inset -1px -1px #dfdfdf, inset -2px -2px #ffffff;
+  margin-left: auto;
+  padding: 0 12px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-right: 1px solid white;
+  border-bottom: 1px solid white;
+}
+.taskbar .system-tray .tray-icons span {
+  font-size: 16px;
+}
+.taskbar .system-tray .clock-text {
+  font-size: 12px;
+}
+
+.icon-fill {
+  font-variation-settings: "FILL" 1;
+}
+
+body.landing-page {
+  background-color: #f8f6f5;
+  color: #181311;
+  font-family: "Epilogue", "Noto Sans JP", sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+}
+body.landing-page::-moz-selection {
+  background: rgba(0, 0, 0, 0.1);
+}
+body.landing-page::selection {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+  background-color: rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+@media (min-width: 1024px) {
+  .site-header {
+    padding: 1rem 3rem;
+  }
+}
+.site-header .logo-icon {
+  width: 2rem;
+  height: 2rem;
+  background: white;
+  color: #4fe5ff;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.site-header .header-nav {
+  display: none;
+}
+@media (min-width: 768px) {
+  .site-header .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+}
+.site-header .header-nav .nav-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: white;
+  text-decoration: none;
+  transition: opacity 0.3s;
+  mix-blend-mode: hard-light;
+}
+@media (min-width: 1024px) {
+  .site-header .header-nav .nav-link {
+    color: #181311;
+  }
+}
+.site-header .header-nav .nav-link:hover {
+  opacity: 0.7;
+}
+.site-header .header-nav .nav-divider {
+  width: 1px;
+  height: 2rem;
+  background: rgba(255, 255, 255, 0.3);
+}
+@media (min-width: 1024px) {
+  .site-header .header-nav .nav-divider {
+    background: rgba(0, 0, 0, 0.1);
+  }
+}
+.site-header .lang-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+  cursor: pointer;
+  mix-blend-mode: hard-light;
+}
+@media (min-width: 1024px) {
+  .site-header .lang-selector {
+    color: #181311;
+  }
+}
+.site-header .lang-selector .lang-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.site-header .mobile-menu-trigger {
+  background: none;
+  border: none;
+  color: white;
+}
+@media (min-width: 768px) {
+  .site-header .mobile-menu-trigger {
+    display: none;
+  }
+}
+
+.split-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 1024px) {
+  .split-view {
+    flex-direction: row;
+  }
+}
+.split-view .panel {
+  position: relative;
+  width: 100%;
+  height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+@media (min-width: 1024px) {
+  .split-view .panel {
+    width: 50%;
+    height: auto;
+  }
+}
+.split-view .panel.panel-experience {
+  background-color: #5ef983;
+}
+.split-view .panel.panel-explanation {
+  background-color: #4fe5ff;
+}
+.split-view .panel .bg-label {
+  position: absolute;
+  font-size: 20vw;
+  font-weight: bold;
+  color: white;
+  opacity: 0.1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .split-view .panel .bg-label {
+    font-size: 25vw;
+  }
+}
+
+.floating-icon {
+  position: absolute;
+  color: white;
+  opacity: 0.2;
+  animation: floatPulse infinite ease-in-out;
+}
+.floating-icon.icon-top-left {
+  top: 25%;
+  left: 25%;
+  animation-duration: 4s;
+}
+.floating-icon.icon-bottom-right {
+  bottom: 25%;
+  right: 25%;
+  animation-duration: 5s;
+}
+.floating-icon.icon-top-right {
+  top: 33%;
+  right: 33%;
+  animation-duration: 6s;
+}
+.floating-icon.icon-bottom-left {
+  bottom: 20%;
+  left: 20%;
+  animation-duration: 4.5s;
+}
+.floating-icon span {
+  font-size: 4rem;
+}
+
+@keyframes floatPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.4;
+  }
+}
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem;
+  margin-top: 4rem;
+}
+@media (min-width: 1024px) {
+  .card-overlay {
+    flex-direction: row;
+    gap: 2rem;
+    margin-top: 0;
+  }
+}
+.card-overlay .card {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 28rem;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+@media (min-width: 1024px) {
+  .card-overlay .card.card-exp {
+    transform: translateX(-1rem);
+  }
+  .card-overlay .card.card-exp:hover {
+    transform: translateX(-1rem) translateY(-0.5rem);
+  }
+  .card-overlay .card.card-expl {
+    transform: translateX(1rem);
+  }
+  .card-overlay .card.card-expl:hover {
+    transform: translateX(1rem) translateY(-0.5rem);
+  }
+}
+@media (max-width: 1023px) {
+  .card-overlay .card:hover {
+    transform: translateY(-0.5rem);
+  }
+}
+.card-overlay .card .card-visual {
+  height: 10rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-overlay .card .card-visual .card-img-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.8;
+  mix-blend-mode: multiply;
+}
+.card-overlay .card .card-visual .card-img-bg.img-experience {
+  background-image: url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000");
+}
+.card-overlay .card .card-visual .card-img-bg.img-explanation {
+  background-image: url("https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1000");
+}
+.card-overlay .card .card-visual .card-icon-circle {
+  position: relative;
+  z-index: 10;
+  width: 4rem;
+  height: 4rem;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+.card-overlay .card .card-visual .card-icon-circle .material-symbols-outlined {
+  font-size: 2.5rem;
+}
+.card-overlay .card .card-content {
+  padding: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .card-overlay .card .card-content {
+    padding: 2rem;
+  }
+}
+.card-overlay .card .card-content .card-title-group {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+.card-overlay .card .card-content .card-title-group .title-jp {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0;
+}
+.card-overlay .card .card-content .card-title-group .title-en {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: #f3f4f6;
+}
+.card-overlay .card .card-content .description {
+  font-family: "Manrope", "Noto Sans JP", sans-serif;
+  color: #8a6b60;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  border-radius: 0.5rem;
+  padding: 0.625rem 1.5rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+}
+.btn.btn-primary {
+  background: #4fe5ff;
+  color: white;
+  box-shadow: 0 4px 6px rgba(79, 229, 255, 0.3);
+}
+.btn.btn-primary:hover {
+  box-shadow: 0 10px 15px rgba(79, 229, 255, 0.4);
+}
+.btn.btn-outline {
+  background: transparent;
+  border: 2px solid #5ef983;
+  color: #5ef983;
+}
+.btn.btn-outline:hover {
+  background: #5ef983;
+  color: white;
+}
+.btn:active {
+  transform: scale(0.95);
+}
+
+.fab-settings {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 3rem;
+  height: 3rem;
+  background: white;
+  border-radius: 50%;
+  border: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.fab-settings:hover {
+  transform: scale(1.1);
+}
+.fab-settings:hover span {
+  transform: rotate(90deg);
+}
+.fab-settings span {
+  transition: transform 0.3s ease;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .site-header {
+    padding: 0.5rem 1.5rem;
+  }
+  .site-header .logo-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .site-header .header-nav .nav-divider {
+    height: 1.5rem;
+  }
+  .split-view {
+    flex-direction: row;
+  }
+  .split-view .panel {
+    height: 100vh;
+    width: 50%;
+  }
+  .split-view .panel .bg-label {
+    font-size: 15vh;
+  }
+  .card-overlay {
+    flex-direction: row;
+    margin-top: 2rem;
+    gap: 1rem;
+    align-items: center;
+  }
+  .card-overlay .card {
+    max-width: 35%;
+  }
+  .card-overlay .card .card-visual {
+    height: 6rem;
+  }
+  .card-overlay .card .card-visual .card-icon-circle {
+    width: 3rem;
+    height: 3rem;
+  }
+  .card-overlay .card .card-visual .card-icon-circle .material-symbols-outlined {
+    font-size: 1.8rem;
+  }
+  .card-overlay .card .card-content {
+    padding: 1rem;
+  }
+  .card-overlay .card .card-content .card-title-group .title-jp {
+    font-size: 1.2rem;
+  }
+  .card-overlay .card .card-content .description {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+  .card-overlay .card .card-content .card-footer {
+    margin-top: 0.5rem;
+  }
+  .card-overlay .card .card-content .card-footer .meta-text {
+    font-size: 0.7rem;
+  }
+  .card-overlay .card .card-content .card-footer .btn {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+  }
+  .fab-settings {
+    bottom: 1rem;
+    right: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+body {
+  background-color: #222;
+  margin: 0;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+.margin-ui {
+  position: absolute;
+  top: -60px;
+  left: -60px;
+  z-index: 5;
+  /* 初期状態：完全に隠す */
+  opacity: 1;
+  visibility: visible;
+}
+
+.desktop-env {
+  width: 100vw;
+  height: 100vh;
+  transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1), border-radius 0.5s ease;
+  transform-origin: left bottom;
+}
+.desktop-env.is-shrunk {
+  transform: scale(0.85);
+  border-radius: 16px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.back-button {
+  background: rgba(255, 255, 255, 0.15);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 12px 24px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+#mail-window {
+  visibility: hidden;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px;
+  height: 600px;
+  background-color: #c0c0c0;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #808080, inset -2px -2px #000;
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  font-family: "MS UI Gothic", "Noto Sans JP", sans-serif;
+}
+#mail-window .title-bar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: white;
+  padding: 3px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 25px;
+}
+#mail-window .title-bar .title-content {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: bold;
+  font-size: 14px;
+}
+#mail-window .title-bar .close-button {
+  background: #c0c0c0;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #808080, inset -2px -2px #000;
+  border: none;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+#mail-window .title-bar .close-button .material-symbols-outlined {
+  font-size: 14px;
+  color: black;
+}
+#mail-window .title-bar .close-button:active {
+  box-shadow: inset 1px 1px #808080, inset 2px 2px #000, inset -1px -1px #fff;
+}
+#mail-window .main-layout {
+  display: flex;
+  flex: 1;
+  background: white;
+  margin-top: 2px;
+  box-shadow: inset 1px 1px #808080, inset 2px 2px #000, inset -1px -1px #fff;
+  overflow: hidden;
+}
+#mail-window .main-layout .sidebar {
+  width: 180px;
+  background-color: #f0f0f0;
+  border-right: 2px solid #808080;
+  padding: 10px;
+}
+#mail-window .main-layout .sidebar h2 {
+  font-size: 12px;
+  margin-bottom: 10px;
+  color: #444;
+}
+#mail-window .main-layout .sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+#mail-window .main-layout .sidebar ul li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: black;
+  font-size: 13px;
+  padding: 6px;
+}
+#mail-window .main-layout .sidebar ul li a.active {
+  background-color: #000080;
+  color: white;
+}
+#mail-window .main-layout .sidebar ul li a:hover:not(.active) {
+  background-color: rgba(0, 0, 128, 0.1);
+}
+#mail-window .main-layout .email-list-panel {
+  width: 250px;
+  border-right: 1px solid #808080;
+  display: flex;
+  flex-direction: column;
+}
+#mail-window .main-layout .email-list-panel .header {
+  padding: 8px;
+  background: #eee;
+  border-bottom: 1px solid #808080;
+}
+#mail-window .main-layout .email-list-panel .header h1 {
+  font-size: 14px;
+  font-weight: bold;
+  margin: 0;
+}
+#mail-window .main-layout .email-list-panel .header p {
+  font-size: 11px;
+  color: #666;
+}
+#mail-window .main-layout .email-list-panel .list-container {
+  overflow-y: auto;
+  flex: 1;
+}
+#mail-window .main-layout .email-list-panel .list-container .email-item {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+#mail-window .main-layout .email-list-panel .list-container .email-item.highlighted {
+  background-color: #fff3f3;
+  border-left: 4px solid #f45925;
+}
+#mail-window .main-layout .email-list-panel .list-container .email-item .item-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+#mail-window .main-layout .email-list-panel .list-container .email-item .item-top .sender {
+  font-weight: bold;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#mail-window .main-layout .email-list-panel .list-container .email-item .item-top .time {
+  font-size: 11px;
+  color: #888;
+}
+#mail-window .main-layout .email-list-panel .list-container .email-item .preview {
+  font-size: 12px;
+  color: #444;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#mail-window .main-layout .email-content-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: white;
+}
+#mail-window .main-layout .email-content-view .content-header {
+  padding: 20px;
+  border-bottom: 2px solid #eee;
+}
+#mail-window .main-layout .email-content-view .content-header .hint-btn {
+  position: absolute;
+  top: 70px;
+  right: 15px;
+  padding: 4px 12px;
+  background: #c0c0c0;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #808080, inset -2px -2px #000;
+  border: none;
+  font-size: 11px;
+  cursor: pointer;
+}
+#mail-window .main-layout .email-content-view .content-header .hint-btn:active {
+  box-shadow: inset 1px 1px #808080, inset 2px 2px #000, inset -1px -1px #fff;
+}
+#mail-window .main-layout .email-content-view .content-header .sender-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+#mail-window .main-layout .email-content-view .content-header .sender-info h2 {
+  font-size: 18px;
+  margin: 0;
+}
+#mail-window .main-layout .email-content-view .content-header .sender-info p {
+  font-size: 12px;
+  color: #666;
+}
+#mail-window .main-layout .email-content-view .content-header .subject {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0;
+}
+#mail-window .main-layout .email-content-view .content-body {
+  padding: 30px;
+  flex: 1;
+  overflow-y: auto;
+}
+#mail-window .main-layout .email-content-view .content-body .message-card {
+  line-height: 1.8;
+  font-size: 16px;
+}
+#mail-window .main-layout .email-content-view .content-body .message-card .arrows {
+  margin: 15px 0;
+  display: flex;
+  flex-direction: column;
+  color: #f45925;
+}
+#mail-window .main-layout .email-content-view .content-body .message-card .link {
+  display: inline-block;
+  color: blue;
+  text-decoration: underline;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+#mail-window .main-layout .email-content-view .content-body .message-card .link:hover {
+  color: red;
+}
+#mail-window footer {
+  padding: 3px 10px;
+  font-size: 11px;
+  background: #c0c0c0;
+  border-top: 1px solid #808080;
+  color: #444;
+}/*# sourceMappingURL=style.css.map */

@@ -1,0 +1,50 @@
+{% extends "explanation_base.html" %}
+
+{% block title %}脅し商法被害 - SECU PRO{% endblock %}
+
+{% block styles %}
+{% endblock %}
+
+{% block content %}
+    <a href="{{ url_for('explanation.scareware')}}" class="back">脅し商法被害<span class="material-symbols-outlined" id="scareware-symbol"></span></a>
+    <h1>脅し商法被害</h1>
+    <h2 class="attack_name">スケアウェア</h2>
+    <section id="first_explanation">
+        <div class="explanation_image">
+            <img id="image_before" src="{{ url_for('static', filename='img/sales_man_oko.png') }}" alt="怪しい人物">
+            <button id="next_screen">外に出て確認</button>
+        </div>
+
+        <div class="explanation_text">
+            <a href="#" id="read_explanation">説明を読む</a>
+            <p>家にいると外で大声を出してる人がいました。<br>
+                外を見てみると、何か物を売り込もうとする、いかにも怪しい人がいました。</p>
+            
+        </div>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const actionBtn = document.getElementById('next_screen');
+    const readLink = document.getElementById('read_explanation');
+
+    // 遷移先のURLを取得
+    const nextUrl = "{{ url_for('explanation.scareware_salesman') }}";
+    const detailUrl = "{{ url_for('explanation.scareware_measure') }}";
+
+    // 「説明を読む」をクリックした時
+    readLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = detailUrl;
+    });
+
+    // 「外に出て確認」ボタンをクリックした時
+    actionBtn.addEventListener('click', () => {
+        alert('外の様子を確認しに行きます...');
+        window.location.href = nextUrl;
+    });
+});
+</script>
+{% endblock %}

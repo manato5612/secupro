@@ -1,0 +1,90 @@
+{% extends 'experience/experience_explain_base.html' %}
+
+{% block title %}診断結果 - 身代金要求 - SECU PRO{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/experience_ransom_demand.css') }}">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="analysis-wrapper">
+    <div class="result-card">
+        <div class="bg-blob blob-red"></div>
+        <div class="bg-blob blob-blue"></div>
+
+        <div class="card-content">
+            <div class="badge-wrapper">
+                <span class="status-badge">
+                    解説
+                </span>
+            </div>
+
+            <div class="title-wrapper">
+                <h1 class="card-title">
+                    診断結果：
+                    {% if result == 'fail' %}
+                    <span class="text-highlight">ウイルスによりファイルが暗号化されました</span>
+                    {% else %}
+                    <span class="text-highlight success">安全にソフトウェアを導入できました</span>
+                    {% endif %}
+                </h1>
+                <div class="title-underline {% if result != 'fail' %}success{% endif %}"></div>
+            </div>
+
+            <div class="info-box">
+                {% if result == 'fail' %}
+                <p class="description-text">
+                    ブラウザ検索で見つけた不審なサイトからソフトをダウンロードし、実行したことでランサムウェアに感染しました。
+                    その結果、重要なファイルが書き換えられ、開けなくなりました。
+                </p>
+                {% elif result == 'success' %}
+                <p class="description-text">
+                    不審なブラウザ検索の結果ではなく、公式ストアを利用したことで、<br>ウイルスの感染からPCを守ることができました。<br>
+                    不審なサイトのファイルは、見た目は便利なソフトでも中身がウイルスである場合が多いです。正しい判断により、あなたのデスクトップにある重要なドキュメントは全て無事です。
+                </p>
+                {% else %}
+                <p class="description-text">
+                    不審なブラウザ検索の結果から公式サイトを正しく見極め、ウイルスの感染からPCを守ることができました。
+                    不審なサイトのファイルは、見た目は便利なソフトでも中身がウイルスである場合が多いです。正しい判断により、あなたのデスクトップにある重要なドキュメントは全て無事です。
+                    しかし、ブラウザ検索では公式サイトを模した「偽サイト」が上位に表示されることも多く、正確に確認するのは非常に困難です。
+                </p>
+                {% endif %}
+                <ul class="checklist">
+                    {% if result == 'fail' %}
+                    <li class="check-item">
+                        <span class="material-icons error-icon">error</span>
+                        <span class="check-text">公式サイトを装った偽サイトのファイルには、こうしたウイルスが仕込まれている危険があります。</span>
+                    </li>
+                    <li class="check-item">
+                        <span class="material-icons error-icon">error</span>
+                        <span class="check-text">ソフトウェアは必ず信頼できる公式サイトや公式ストアから入手し、提供元が不明なファイルは絶対に実行しないようにしましょう。</span>
+                    </li>
+                    {% elif result == 'success' %}
+                    <li class="check-item">
+                        <span class="material-icons check-icon">check_circle</span>
+                        <span class="check-text">信頼できる公式サイトやアプリストア以外からのダウンロードは控え、安全にインターネットを利用しましょう。</span>
+                    </li>
+                    {% else %}
+                    <li class="check-item">
+                        <span class="material-icons error-icon">error</span>
+                        <span class="check-text">より確実に安全を確保するためには、まずOS提供元の「公式アプリストア」で該当ソフトを探す習慣をつけましょう。</span>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="action-buttons">
+			<a class="btn btn-learn" href="{{ url_for('explanation.misconduct_app')}}">
+				<span class="material-icons btn-icon">school</span>
+				対策方法を学習する
+			</a>
+			<a class="btn btn-explore" href="{{ url_for('experience.index')}}"> <span
+					class="material-icons btn-icon">explore</span>
+				スタート画面へ戻る
+			</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

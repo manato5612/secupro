@@ -1,0 +1,247 @@
+/* experience_password_analysis.css */
+
+/* 変数定義 */
+:root {
+    --color-card-bg: #ffffff;
+    --color-danger: #ef4444; 
+    --color-success: #67C74C;
+    --color-primary-blue: #5789E8;
+    --color-text-main: #0D0033;
+    --color-text-sub: #475569;
+    --shadow-card: 0 25px 50px -12px rgba(13, 0, 51, 0.15);
+}
+
+/* 画面中央寄せ */
+.analysis-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    padding-top: 2rem;
+}
+
+/* カード本体 */
+.result-card {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    background-color: var(--color-card-bg);
+    border-radius: 3rem; /* 30px */
+    padding: 5rem; /* 50px */
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    border: 1px solid rgba(87, 137, 232, 0.2);
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+    .result-card {
+        padding: 3rem;
+        border-radius: 2rem;
+    }
+}
+
+/* 背景のぼかし装飾 */
+.bg-blob {
+    position: absolute;
+    width: 20rem; /* 200px */
+    height: 20rem;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    opacity: 0.6;
+}
+
+.blob-red {
+    top: -5rem;
+    right: -5rem;
+    background-color: rgba(239, 68, 68, 0.15);
+}
+
+.blob-blue {
+    bottom: -5rem;
+    left: -5rem;
+    background-color: rgba(87, 137, 232, 0.15);
+}
+
+/* コンテンツ表示エリア */
+.card-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+/* バッジ */
+.badge-wrapper {
+    margin-bottom: 2rem;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.5rem 1.6rem;
+    background-color: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    font-size: 1.4rem; /* 14px */
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--color-text-sub);
+}
+
+/* タイトルエリア */
+.title-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 4rem;
+}
+
+/* h1タグの上書き */
+.card-title {
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 3.2rem; /* 32px */
+    font-weight: 900;
+    line-height: 1.3;
+    color: var(--color-text-main);
+}
+
+@media (min-width: 768px) {
+    .card-title {
+        font-size: 4rem; /* 40px */
+    }
+}
+
+.text-highlight {
+    color: var(--color-danger);
+    display: block; /* スマホで改行されるようにブロック要素化しても良い */
+}
+
+@media (min-width: 768px) {
+    .text-highlight {
+        display: inline;
+    }
+}
+
+.title-underline {
+    height: 0.6rem; /* 6px */
+    width: 10rem;   /* 100px */
+    background-color: var(--color-danger);
+    border-radius: 999px;
+}
+
+/* 説明ボックス */
+.info-box {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: rgba(255, 252, 237, 0.8);
+    padding: 3rem;
+    border-radius: 1.6rem;
+    text-align: left;
+    border: 2px solid rgba(87, 137, 232, 0.2);
+}
+
+.description-text {
+    font-size: 1.8rem;
+    margin-bottom: 2.5rem;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+/* チェックリスト */
+.checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.check-icon {
+    color: var(--color-success);
+    font-size: 2.4rem; /* 24px */
+}
+
+.error-icon {
+    color: var(--color-danger);
+}
+
+.check-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* ボタンエリア */
+.action-buttons {
+    margin-top: 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (min-width: 640px) {
+    .action-buttons {
+        flex-direction: row;
+        gap: 3rem;
+    }
+}
+
+/* ボタン共通 */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 300px;
+    padding: 1.6rem 3rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 1.2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+}
+
+.btn-icon {
+    margin-right: 0.8rem;
+    font-size: 2rem;
+}
+
+/* 学習ボタン */
+.btn-learn {
+    background-color: var(--color-success); /* #67C74C */
+}
+.btn-learn:hover {
+    background-color: #5ab341;
+}
+
+/* 一覧へ戻るボタン */
+.btn-explore {
+    background-color: var(--color-primary-blue); /* #5789E8 */
+}
+.btn-explore:hover {
+    background-color: #4676d1;
+}
+
+/* success時 */
+.text-highlight.success {
+    color: #10B981;
+}
+
+.title-underline.success {
+    background-color: #10B981;
+}

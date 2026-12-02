@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ページタイトル{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/destyle.css')}}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/explanation_common.css')}}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    {% block styles %}{% endblock %}
+</head>
+
+<body>
+    <header>
+        <a href="{{ url_for('index')}}"><img src="{{ url_for('static',filename='img/secupro.png')}}"
+                alt="SECUPROのロゴ"></a>
+        <nav>
+            {% if session.get("name") %}
+            <div class="dropdown">
+                <button onclick="toggleDropdown()" class="dropbtn">
+                    {{ session.get("name") }} さん <span class="arrow">▼</span>
+                </button>
+
+                <div id="userDropdown" class="dropdown-content">
+                    <a href="{{ url_for('auth.logout')}}" class="logout-link">ログアウト</a>
+                </div>
+            </div>
+            {% else %}
+            <a href="{{ url_for('auth.login_form', next=request.path) }}">ログイン</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        <a href="{{ url_for('explanation.explanation')}}" class="back" id="base-back">解説一覧画面 <span class="material-symbols-outlined"></span></a>
+        {% block content %}
+        コンテンツが入ります
+        {% endblock %}
+    </main>
+
+    <footer>
+        <small>SECU PRO 2026</small>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+    <script>
+        const base_back_symbol = document.querySelector(".material-symbols-outlined")
+        window.onload = function () {
+            if (location.pathname != "/explanation/") {
+                base_back_symbol.textContent="arrow_forward_ios"
+            }
+        }
+
+        function toggleDropdown() {
+            document.getElementById("userDropdown").classList.toggle("show");
+        }
+
+        window.onclick = function (event) {
+            if (!event.target.matches('.dropbtn') && !event.target.matches('.dropbtn *')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

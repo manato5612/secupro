@@ -1,0 +1,48 @@
+{% extends "explanation_base.html" %}
+{% block title %}知らぬ間に被害 - SECU PRO{% endblock %}
+{% block styles %} 
+<link rel="stylesheet" href="../../static/css/explanation_drivebydownload.css">
+{% endblock %}
+{% block content %}
+    <a href="{{ url_for('explanation.drivebydownload')}}" class="back">知らぬ間に被害 <span class="material-symbols-outlined" id="drive_symbol"></span></a>
+	<h1>知らぬ間に被害</h1>
+    <h2 class="attack_name">ドライブバイダウンロード</h2>
+	<section id="first_explanation">
+    <div class="explanation_image">
+        <img id="image_before" src="../../static/img/drivebydownload-1.png" alt="パン屋">
+        <button id = "next_screen">入店する</button>
+    </div>
+    <div class="explanation_text">
+        <a href="#" id="read_explanation">解説を読む</a>
+        <p>パン屋さんに買い物に行きました。
+		    とても美味しそうだったので、買い物をするために店内に入ります</p>
+    </div>
+</section>
+
+<section id="next_explanation" style="display: none;">
+    <div id="next_explanation_text">
+        <p>店内に入った瞬間、ドアの近くにいた人に、カバンに発信機を入れられてしまいます。</p>
+        <p>それに気が付かず、家まで発信機を持って帰ってしまい、家の住所がばれてしまいます。</p>
+    </div>
+    <div id="image-after">
+		<img src="../../static/img/drivebydownload-2.png" alt="情報が抜き取られる様子">
+    </div>
+    <div id="measure">
+        <h3><span class="material-symbols-outlined">shield</span> 対策として</h3>
+        <ol>
+            <li><span class="material-symbols-outlined">check_circle</span> 不審なものを入れられないようなチャックが付いたカバンを使用する(システムアップデート)</li>
+            <li><span class="material-symbols-outlined">check_circle</span> 発信機発見器を利用する(ウイルス対策ソフト)</li>
+        </ol>
+    </div>
+    <div class="explanation_box">
+    <a href="{{ url_for('explanation.explanation_detail',target_id='drive_by')}}" class="detail_explanation">用語解説</a>
+    <a href="{{ url_for('explanation.explanation')}}" class="select_explanation">選択画面へ</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="../../static/js/explanation_drivebydownload.js"></script>
+{% endblock %}
+
+

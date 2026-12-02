@@ -1,0 +1,14 @@
+#image_before {
+  height: auto;
+  width: auto;
+}
+
+#image-after{
+  display: flex;
+  justify-content: center;
+}
+
+#next_screen {
+  margin-top: 23px;
+  margin-bottom: 57px;
+}/*# sourceMappingURL=explanation_drivebydownload.css.map */

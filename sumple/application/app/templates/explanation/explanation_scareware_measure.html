@@ -1,0 +1,43 @@
+{% extends "explanation_base.html" %}
+
+{% block title %}脅し商法被害 - SECU PRO{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/explanation_scareware_measure.css') }}">
+{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('explanation.scareware')}}" class="back">脅し商法被害<span class="material-symbols-outlined" id="scareware-symbol"></span></a>
+
+<main class="container">
+    <!-- <div class="back-link">
+        <a href="{{ url_for('explanation.scareware') }}">&lt; 戻る</a>
+    </div> -->
+
+    <h1 class="main-title">脅し商法被害</h1>
+    <h2 class="attack_name">スケアウェア <span class="en-title">(Scareware)</span></h2>
+
+    <div class="explanation-main-text">
+        <p>このセールスマンのようにネットワークの世界でも恐怖や不安を煽り、商品やサービス（金銭的要求）を購入させようとしてきます。</p>
+        <p>それは、「今すぐに」や「期限がせまっている」というような心理的な圧力をかけて消費者に行動を起こさせようとするもので、非常に不安を引き起こし、冷静な判断を鈍らせようとしてきます。</p>
+    </div>
+
+    <div id="measure">
+        <h3><span class="material-symbols-outlined">shield</span> 対策として</h3>
+        <ol>
+            <li><span class="material-symbols-outlined">check_circle</span> 不安に感じても慌てずに冷静に対処する・無視する</li>
+            <li><span class="material-symbols-outlined">check_circle</span> 信頼できる情報源で自分で調べてみる</li>
+            <li id="important">これが非常に大事です。</li>
+        </ol>
+    </div>
+
+    <div class="explanation_box">
+    <a href="{{ url_for('explanation.scareware_detail') }}#scareware" class="detail_explanation">用語解説</a>
+    <a href="{{ url_for('explanation.explanation')}}" class="select_explanation">選択画面へ</a>
+    </div>
+</main>
+<script>
+    const scareware_symbol=document.getElementById("scareware-symbol")
+    scareware_symbol.textContent="arrow_forward_ios"
+</script>
+{% endblock %}

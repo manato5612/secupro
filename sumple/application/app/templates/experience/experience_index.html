@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>体験パートstart - SECU PRO</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/destyle.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remodal/1.0.5/remodal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remodal/1.0.5/remodal-default-theme.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/experience_index.css')}}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <a href="{{ url_for('index')}}"><img src="{{ url_for('static',filename='img/secupro_blue.png')}}" alt="SECUPROのロゴ"></a>
+        <nav>
+            {% if session.get("name") %}
+                <div class="dropdown">
+                <button onclick="toggleDropdown()" class="dropbtn">
+                    {{ session.get("name") }} さん <span class="arrow">▼</span>
+                </button>
+                
+                <div id="userDropdown" class="dropdown-content">
+                    <a href="{{ url_for('auth.logout')}}" class="logout-link">ログアウト</a>
+                </div>
+                </div>
+            {% else %}
+                <a href="{{ url_for('auth.login_form', next=request.path) }}">ログイン</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        <div class="modeSwitch">
+            <h3>初心者モード</h3>
+            <label class="ios-switch">
+                <input type="checkbox" name="modeChecker">
+                <span class="modeSlider"></span>
+            </label>
+        </div>
+        <a href="{{ url_for('index')}}" class="back"><span class="material-symbols-outlined">arrow_back_ios</span> 戻る</a>
+
+        <section class="content-card">
+            <div class="intro-group">
+                <p>自分の情報を守るための行動がとれるか、ミッションをクリアしながら実際にやってみましょう。</p>
+                <div class="warning-wrapper">
+                    <span class="material-symbols-outlined">warning</span>
+                    <div class="text-wrapper">
+                        <p class="warning-text">この体験partでは、セキュリティ保護のため、銀行口座やカード情報の実在する個人情報は入力しないでください。</p>
+                        <p class="warning-text">皆様の安全のため、本画面以降で入力されたデータは一切収集・保存いたしません。</p>
+                        <p class="warning-text">終了ボタンを押すことでいつでも体験を終了することができます。</p>
+                    </div>
+                </div>
+            </div>
+            {% if session.get("name") %}
+                <form action="{{url_for('experience.start')}}" method="GET">
+                    <input type="submit" name="start" value="START" class="start">
+                </form>
+            {% elif session.get("hide_login_modal") %}
+            <form action="{{url_for('experience.start')}}" method="GET">
+                <input type="submit" name="start" value="START" class="start">
+            </form>
+            {% else %}
+                <form action="#" method="GET">
+                    <input type="submit" name="start" value="START" class="start" id="modal_btn">
+                </form>
+            {% endif %}   
+
+            <div class="select_a">
+                <a href="{{ url_for('explanation.explanation')}}" class="select"> <span class="material-symbols-outlined">arrow_back_ios</span>解説へ</a>
+            
+                {% if session.get("name") %}
+                <a href="{{ url_for('experience.select')}}" class="select">シナリオ一覧と成績を確認する <span class="material-symbols-outlined">arrow_forward_ios</span></a>
+                {% else %}    
+                <a href="{{ url_for('experience.select')}}" class="select" style="visibility: hidden;">シナリオ一覧と成績を確認する <span class="material-symbols-outlined">arrow_forward_ios</span></a>
+                {% endif %}
+            </div>
+
+
+        </section>
+
+        <div class="remodal" data-remodal-id="login_modal">
+            <h3 class="modal-title">ログインの確認</h3>
+            <p class="modal-text">
+                実績を保存するにはログインが必要です。<br>
+                ログインせずに体験を始めると、<br>クリア実績は保存されません。
+            </p>
+            <div class="modal-buttons">
+                <label class="no-show-label">
+                    <input type="checkbox" id="no_show_checkbox"> 今後表示しない
+                </label>
+                <a href="{{ url_for('auth.login_form')}}" class="btn-login">ログイン・新規登録する</a>
+                <!-- <a href="#" id="btn_guest" class="btn-guest">保存せずに始める</a> -->
+                <form action="#" method="GET" id="btn_guest" class="btn-guest">
+                    <input type="submit" value="保存せずに始める">
+                </form>
+            </div>
+
+            <!-- 閉じるボタン -->
+            <button data-remodal-action="close" class="remodal-close"></button>
+        </div>
+</div>
+    </main>
+    <footer>
+        <small>SECU PRO 2026</small>
+    </footer>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/remodal/1.1.1/remodal.min.js"></script>
+    <!-- <script src="../../static/js/select_check.js"></script> -->
+    <script>
+        function toggleDropdown() {
+            document.getElementById("userDropdown").classList.toggle("show");
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.dropbtn') && !event.target.matches('.dropbtn *')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+        $('form').on('submit', function() {
+            const isChecked = $('input[name="modeChecker"]').prop('checked');
+            console.log(isChecked);
+            $(this).append($('<input>', {
+                type: 'hidden',
+                name: 'modeChecker',
+                value: isChecked ? 'on' : 'off'
+            }));
+        });
+
+        $(document).ready(function() {
+            const nextUrl = "{{ url_for('experience.start') }}"; 
+
+
+            // STARTボタンを押したときの処理
+            $('#modal_btn').on('click', function(e) {
+                e.preventDefault();
+                // モーダルを開く
+                var inst = $('[data-remodal-id=login_modal]').remodal();
+                inst.open();
+            });
+
+            // モーダル内の「保存せずに始める」ボタンを押したとき
+            $('#btn_guest').on('click', function(e) {
+                e.preventDefault();
+                const $form = $(this);
+
+                const isChecked = $('input[name="modeChecker"]').prop('checked');
+                console.log(isChecked);
+                $(this).append($('<input>', {
+                    type: 'hidden',
+                    name: 'modeChecker',
+                    value: isChecked ? 'on' : 'off'
+                }));
+                
+                // チェックが入っていたらPythonに情報を送信
+                if ($('#no_show_checkbox').is(':checked')) {
+                    fetch("{{ url_for('experience.set_hide_modal') }}", {
+                        method: 'POST'
+                    }).then(function() {
+                        // 保存が完了したら遷移
+                        window.location.href = nextUrl;
+                    });
+                }else {
+                    // チェックがない場合はそのまま遷移
+                    $form.attr('action', nextUrl);
+                    $form.off('submit').submit();
+                }
+            });
+        });
+    </script>
+    
+</body>
+</html>

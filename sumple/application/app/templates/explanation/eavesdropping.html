@@ -1,0 +1,72 @@
+{% extends 'explanation_base.html' %}
+
+{% block title %}盗み聞き - SECU PRO{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/explanation_eavesdropping.css')}}">
+{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('explanation.eavesdropping')}}" class="back">盗み聞き<span class="material-symbols-outlined" id="eaves_symbol"></span></a>
+<h1 class="story-title">盗み聞き</h1>
+<h2 class="attack_name">Wi-Fi盗聴</h2>
+
+<div id="main-wrapper">
+    <div id="game-screen" class="main-content">
+        <div class="visual-area">
+            <div class="image-container">
+                <img id="main-image" src="{{ url_for('static', filename='img/hagaki.png') }}" alt="はがき">
+            </div>
+            <div class="dual-button-container">
+                <button class="choice-btn" data-type="hagaki">はがきをこのまま送る</button>
+                <button class="choice-btn" data-type="huutou">封筒に封入して送る</button>
+            </div>
+        </div>
+        
+        <div class="text-box">
+            <a href="#" id="box-label">解説を読む</a>
+            <div id="scenario-text">
+                <p>ある日、AさんはBさんに「はがき」を送ることにしました。「はがき」にはほかの人には知られたくない重要な情報を書きました。</p>
+            </div>
+        </div>
+    </div>
+    <div id="animation-screen" class="main-content" style="display: none;">
+        <div class="animation-container">
+            <img id="moving-postcard" src="{{ url_for('static', filename='img/hagaki.png') }}">
+            <img id="target-post" src="{{ url_for('static', filename='img/mailbox.png') }}">
+        </div>
+    </div>
+    <div id="delivery-screen" class="main-content"></div>
+    <div id="B-screen" class="main-content"></div>
+    <div id="last-screen" class="main-content"></div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script>
+    // 画像パスをオブジェクトで管理
+    const imagePaths = {
+        hagaki: "{{ url_for('static', filename='img/hagaki.png') }}",
+        open_huutou: "{{ url_for('static', filename='img/open-huutou.png') }}",
+        close_huutou: "{{ url_for('static', filename='img/close-huutou.png') }}",
+        maibox: "{{ url_for('static', filename='img/mailbox.png') }}",
+        hagaki_see: "{{ url_for('static', filename='img/hagaki-see.png') }}",
+        huutou_see: "{{ url_for('static', filename='img/huutou-see.png') }}",
+        hagaki_have: "{{ url_for('static', filename='img/hagaki-have.png') }}",
+        huutou_have: "{{ url_for('static', filename='img/huutou-have.png') }}"
+    };
+    const Back_Url = "{{ url_for('explanation.explanation') }}";
+    const Detail_Url = "{{ url_for('explanation.explanation_detail',target_id='eavesdropping')}}"
+
+    // ページ読み込み時に全画像をブラウザのキャッシュに入れる
+    $(window).on('load', function() {
+        Object.values(imagePaths).forEach(src => {
+            const img = new Image();
+            img.src = src;
+        });
+    });
+</script>
+<script src="{{ url_for('static', filename='js/explanation_eavesdropping.js') }}"></script>
+{% endblock %}

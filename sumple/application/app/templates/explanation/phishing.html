@@ -1,0 +1,62 @@
+{% extends "explanation_base.html" %}
+
+{% block title %}呪いのメール - SECU PRO{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/explanation_phishing.css')}}">
+{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('explanation.phishing')}}" class="back">呪いのメール<span class="material-symbols-outlined" id="phishing-symbol"></span></a>
+<h1>呪いのメール</h1>
+<h2 class="attack_name">フィッシングメール</h2>
+<section id="first_explanation">
+    <div class="explanation_image">
+        <div class="image-box">
+            <img id="image1" src="{{ url_for('static',filename='img/mailbox_letter.png')}}" alt="手紙の入ったポスト">
+            <img id="image2" src="{{ url_for('static',filename='img/mail.png')}}" alt="ポスト" style="display: none;">
+        </div>
+        <button id="mailbox_open" data-img-mailbox="{{ url_for('static', filename='img/mailbox.png') }}" data-img-fake="{{ url_for('static', filename='img/letter_fake.png') }}">手紙を確認する</button>
+    </div>
+    <div class="explanation_text">
+        <a href="#" id="read_explanation">解説を読む</a>
+        <p>水道局からと思われる手紙が届いています。</p>
+    </div>
+</section>
+
+<section id="next_explanation" style="display: none;">
+    <div id="next_explanation_text">
+        <p>この郵便物、『偽物』かもしれません。</p>
+        <p>偽物かどうか判断するためにアイコン、名前、内容を確認しましょう。</p>
+    </div>
+    <div class="letters">
+        <div>
+            <h2>偽物</h2>
+            <img src="{{ url_for('static',filename='img/letter_fake2.png')}}" alt="偽物の手紙">
+        </div>
+        <div>
+            <h2>本物</h2>
+            <img src="{{ url_for('static',filename='img/letter.png')}}" alt="本物の手紙">
+        </div>
+    </div>
+    <div id="next_explanation_text">
+        <p>ネットの世界では『偽物』が本物に見えてしまうほど作りこまれています。</p>
+    </div>
+    <div id="measure">
+        <h3><span class="material-symbols-outlined">shield</span> 対策として</h3>
+        <ol>
+            <li><span class="material-symbols-outlined">check_circle</span> 公式の「窓口」(正しい情報)を確認しましょう。</li>
+            <li><span class="material-symbols-outlined">check_circle</span> 送り主を100%信じないようにしましょう。</li>
+            <li><span class="material-symbols-outlined">check_circle</span>「急いで」は詐欺の合言葉なので焦らずに対処しましょう。</li>
+        </ol>
+    </div>
+    <div class="explanation_box">
+    <a href="{{ url_for('explanation.explanation_detail',target_id='fishing')}}" class="detail_explanation">用語解説</a>
+    <a href="{{ url_for('explanation.explanation')}}" class="select_explanation">選択画面へ</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/explanation_phishing.js') }}"></script>
+{% endblock %}

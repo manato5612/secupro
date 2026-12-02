@@ -1,0 +1,120 @@
+{% extends 'experience/experience_explain_base.html' %}
+
+{% block title %}診断結果 - スケアウェア - SECU PRO{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/experience_scareware.css') }}">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="analysis-wrapper">
+    <div class="result-card">
+        <div class="bg-blob blob-red"></div>
+        <div class="bg-blob blob-blue"></div>
+
+        <div class="card-content">
+            <div class="badge-wrapper">
+                <span class="status-badge">
+                    解説
+                </span>
+            </div>
+
+            <div class="title-wrapper">
+                <h1 class="card-title">
+                    診断結果：
+                    {% if result == 'failed' %}
+                    <span class="text-highlight">あなたの情報が犯罪者に流れてしまいました。</span>
+                    {% elif result == 'warning' %}
+                    <span class="text-highlight success">スケアウェアが表示されてしまいましたが、適切な対応が行われました。</span>
+                    {% else %}
+                    <span class="text-highlight success">不審なメールを正しく見抜き、適切な対応が行われました。<br>悪意ある活動は一切検知されませんでした。素晴らしい判断です。</span>
+                    {% endif %}
+                    
+                </h1>
+                <div class="title-underline {% if result != 'failed' %}success{% endif %}"></div>
+            </div>
+
+            {% if result == 'failed' %}
+                {% if info %}
+                <p class="info-text">入力された情報</p>
+                <ul class="info-list">
+                    {% if info.name %}
+                    <li>氏名: {{ info.name }}</li>
+                    {% endif %}
+                    {% if info.tel %}
+                    <li>電話番号: {{ info.tel }}</li>
+                    {% endif %}
+                    {% if info.email %}
+                    <li>メールアドレス: {{ info.email }}</li>
+                    {% endif %}
+                    {% if info.address %}
+                    <li>住所: {{ info.address }}</li>
+                    {% endif %}
+                    {% if info.credit_number %}
+                    <li>クレジットカード番号: {{ info.credit_number }}</li>
+                    {% endif %}
+                    {% if info.credit_name %}
+                    <li>クレジットカード名義: {{ info.credit_name }}</li>
+                    {% endif %}
+                    {% if info.credit_code %}
+                    <li>セキュリティコード: {{ info.credit_code }}</li>
+                    {% endif %}
+                    {% if info.exp_month and info.exp_year %}
+                    <li>有効期限: {{ info.exp_month }}/{{ info.exp_year }}</li>
+                    {% endif %}
+                </ul>
+                {% endif %}
+            {% endif %}
+
+            <div class="info-box">
+                {% if result == 'failed' %}
+                <p class="description-text">
+                    閲覧したメールの中には、スケアウェアを表示するサイトのリンクが添付されていました。<br>
+                    遷移したサイトは、ウイルス対策ソフトの販売会社のサイトではなく、<br>犯罪者が個人情報を集めるために作ったものです。<br>
+                    情報を入力したことにより、あなたの情報が不正に利用されてしまう可能性があります。<br>
+                    スケアウェアでは実際にウイルスに感染したりしているのではなく、不安を煽るのが目的です。<br>
+                    スケアウェアが表示されたら落ち着いて以下の対応をとりましょう。
+                </p>
+                {% elif result == 'warning' %}
+                <p class="description-text">
+                    閲覧したメールの中には、スケアウェアを表示するサイトのリンクが添付されていました。<br>
+                    遷移したサイトは、ウイルス対策ソフトの販売会社のサイトではなく、<br>犯罪者が個人情報を集めるために作ったものです。<br>
+                    情報を入力することで、あなたの情報が不正に利用されてしまう可能性がありました。<br>
+                    スケアウェアでは実際にウイルスに感染したりしているのではなく、不安を煽るのが目的です。<br>
+                    スケアウェアが表示されたら落ち着いて以下の対応をとりましょう。
+                </p>
+                {% else %}
+                <p class="description-text">
+                    閲覧したメールの中には、スケアウェアを表示するサイトのリンクが添付されているものがありました。<br>
+                    適切な行動により、スケアウェアを回避することができました。<br>
+                    スケアウェアでは実際にウイルスに感染したりしているのではなく、不安を煽るのが目的です。<br>
+                    スケアウェアが表示されたら落ち着いて以下の対応をとりましょう。
+                </p>
+                {% endif %}
+                <ul class="checklist">
+                    <li class="check-item">
+                        <span class="material-icons check-icon">check_circle</span>
+                        <span class="check-text">サイトを閉じる</span>
+                    </li>
+                    <li class="check-item">
+                        <span class="material-icons check-icon">check_circle</span>
+                        <span class="check-text">パソコンを再起動してみる</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="action-buttons">
+			<a class="btn btn-learn" href="{{ url_for('explanation.scareware')}}">
+				<span class="material-icons btn-icon">school</span>
+				対策方法を学習する
+			</a>
+			<a class="btn btn-explore" href="{{ url_for('experience.index')}}"> <span
+					class="material-icons btn-icon">explore</span>
+				スタート画面へ戻る
+			</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,186 @@
+/* コンテンツ配置 */
+.main-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.back-link {
+    margin-bottom: 20px;
+}
+
+.back-link a {
+    color: #4a90e2;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* 薄緑の角丸カード */
+.content-card {
+    background-color: #e6f9d7; 
+    border-radius: 20px;
+    padding: 40px 40px;
+    box-shadow: none;
+    margin-top: 20px;
+}
+
+.intro-text {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    text-align: left;
+    width: 100%;
+}
+
+/* ボタン群 */
+.button-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+.menu-btnn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 580px;
+    height: 40px;
+    background: #fff;
+    border: 1px solid #4a90e2;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #4a90e2;
+    font-size: 16px;
+    transition: background 0.2s;
+}
+
+.menu-btn:hover {
+    background-color: #f0f7ff;
+}
+
+/*背景画像*/
+.illust-key { background-image: url(../img/animation_img/bandit_key.png); }
+.illust-listen { background-image: url(../img/open-huutou.png); }
+.illust-transparent { background-image: url(../img/misconduct_app/Key_Please_Contractor.png); }
+.illust-box { background-image: url(../img/sales_man_oko.png); }
+.illust-darkness { background-image: url(../img/one_click_2.png); }
+.illust-town { background-image: url(../img/drivebydownload-1.png); }
+.illust-mail { background-image: url(../img/mail.png); }
+.illust-police { background-image: url(../img/polices.png); }
+
+.menu-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 580px;
+    height: 40px;
+    background: #fff;
+    border: 1px solid #4a90e2;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #4a90e2;
+    position: relative; 
+    overflow: hidden;
+}
+
+/* イラスト付きボタン専用の設定 */
+.has-illust span {
+    position: relative;
+    z-index: 2; 
+    padding-left: 0;         
+}
+
+/* 右側で大きく透ける画像の設定 */
+.illust {
+    position: absolute;
+    right: -110px;
+    top: 50%;
+    transform: translateY(-59%);
+    
+    /* 画像サイズ */
+    width: 350px; 
+    height: 500px; 
+    
+    /* 画像の表示ルール */
+    background-size: contain; 
+    background-repeat: no-repeat;
+    background-position: right center;
+    
+    /* 透かしの設定 */
+    opacity: 0.3;
+    z-index: 1;
+}
+
+/* 背景画像の調整 */
+/* パスワード解析 */
+.illust-key{
+    transform: translateY(-29%) !important; 
+}
+/* 筒抜け */
+.illust-transparent{
+    transform: translateY(-12%) !important;
+    width: 700px !important;    height: 1000px !important;
+}
+/* 脅し商法被害 */
+.illust-box{
+    transform: translateY(-23%) !important;
+    width: 1050px !important;   height: 1500px !important;
+    right: -420px;
+}
+/* 一寸先は闇 */
+.illust-darkness{
+    transform: translateY(-62%) !important;
+    width: 175px !important;   height: 250px !important;
+    right: 20px;
+}
+
+
+/* 既読状態のバッジ */
+.menu-btn.is-read {
+    border: 1px solid #757575;
+}
+
+.menu-btn.is-read span {
+    color: #757575;
+}
+
+.menu-btn.is-read:hover {
+    background-color: #eee;
+}
+
+.menu-btn.is-read::before {
+    content: "✓ ";
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    font-size: 12px;
+    color: #fff;
+    background-color: #BFBFBF;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+/* 詳細解説スタイル */
+.detail_explanation{
+    border: solid 1px #5789E8;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #5789E8;
+    padding: 5px 110px;
+    margin-top: 50px;
+    display: block; 
+    width: fit-content; 
+    font-size: 18px;
+}
+
+.detail_explanation:hover {
+    background-color: #f0f7ff;
+}
+
+.select_a {
+    display: flex;
+    justify-content: space-between;
+}

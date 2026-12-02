@@ -1,0 +1,366 @@
+/* common.css */
+
+/* 基本設定 */
+html, body {
+    font-size: 62.5%;
+    color: #0D0033;
+    line-height: 1.6;
+    font-weight: 400;
+    background-color: #FFFCED;
+    min-height: 100vh;
+    font-family: "Zen Kaku Gothic New", sans-serif;
+    font-style: normal;
+}
+/* 
+h1 {
+    width: 100%;
+    margin-top: 30px;
+    font-size: 4.6rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 40px;
+} */
+
+/* p, li, th, td, ul, details, summary, label, input, a, button, select, option {
+    font-size: 1.8rem;
+} */
+
+/* ヘッダー (共通) */
+header {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 55px 15px 80px;
+    border-bottom: 3px solid #5789E8;
+    min-height: 100px;
+}
+
+header img {
+    height: 70px;
+    width: auto;
+}
+
+header a {
+    color: #5789E8;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background-color: transparent;
+    color: #5789E8;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    font-size: 16px;
+}
+
+.arrow {
+    font-size: 12px;
+    margin-left: 5px;
+    color: #5789E8;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000;
+    border-radius: 5px;
+}
+
+.dropdown-content a {
+    color: #0D0033;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+.show {
+    display: block;
+}
+
+/* メインエリア (共通) */
+main {
+    /* width: 100%; */
+    margin: 40px 90px 20px 90px;
+    padding: 32px 80px 80px 80px;
+    text-align: center;
+    min-height: calc(100vh - 130px);
+    background-color: #CFE9F1;
+    border-radius: 24px;
+    align-items: center;
+}
+/* セクションの共通デザイン (背景や余白) */
+section {
+    margin-top: 56px;
+}
+/* ボタンエリア */
+.action-buttons {
+    margin-top: 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (min-width: 640px) {
+    .action-buttons {
+        flex-direction: row;
+        gap: 3rem;
+    }
+}
+
+/* ボタン共通 */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 300px;
+    padding: 1.6rem 3rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 1.2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+}
+
+.btn-icon {
+    margin-right: 0.8rem;
+    font-size: 2rem;
+}
+
+/* 学習ボタン */
+.btn-learn {
+    background-color: #67C74C;
+}
+
+.btn-learn:hover {
+    background-color: #5ab341;
+}
+
+/* 一覧へ戻るボタン */
+.btn-explore {
+    background-color: #5789E8;
+}
+.btn-explore:hover {
+    background-color: #4676d1;
+}
+
+/* ------------------------------------------ */
+h1{
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+h2{
+    font-size: 22px;
+}
+
+#evaluation_fail{
+    font-size: 42px;
+    color: #EF4444;
+    background-color: #FEE2E2;
+    padding: 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+#evaluation_warning{
+    font-size: 42px;
+    color: #F59E0B;
+    background-color: #FEF3C7;
+    padding: 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+#evaluation_success{
+    font-size: 42px;
+    color: #10B981;
+    background-color: #D1FAE5;
+    padding: 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+.flow{
+    width: fit-content;
+    margin: 0 auto 12px auto;
+    padding: 4px 16px ;
+    color: #475569;
+    font-weight: bold;
+
+    background-color: #ffffff50;
+    border-radius: 999px;
+}
+.highlight{
+    font-size: 36px;
+    margin-left: 24px;
+    font-weight: bold;
+}
+#highlight_fail{
+    color: #E53E3E;
+}
+#highlight_warning{
+    color:#ffc107;
+}
+#highlight_success{
+    color: #67C74C;
+}
+p,li{
+    font-size: 18px;
+}
+small{
+    font-size: 14px;
+}
+#detail{
+    max-width: 800px;
+    margin: 0 auto;
+    color: #444653;
+    text-align: start;
+}
+
+#explanation{
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 60px;
+    width: fit-content;
+    margin: 80px auto 0 auto;
+    
+    
+}
+/* スライドショー関連 -----------------------*/
+.hero {
+    position: relative;
+    width: 480px;
+    height: auto;
+    overflow: hidden;
+    border: solid 1px #C4C5D5;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: 0;
+
+    transition: opacity 1.5s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+/* -------------------------------------- */
+
+
+#flgs{
+    width: 480px;
+    height: 456px;
+    border: solid 1px #C4C5D5;
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 24px;
+}
+.flg{
+    display: flex;
+    flex-flow: row nowrap;
+    margin-bottom: 24px;
+    gap: 16px;
+    span{
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        margin-top: 8px;
+    }
+    .flg_success{
+        background-color: #E1FFD6;
+        padding-top: 8px;
+        color: #10B981;
+    }
+    .flg_fail{
+        background-color: #FFDAD6;
+        padding-top: 8px;
+        color: #EF4444;   
+    }
+    div{
+        width: 310px;
+        text-align: left;
+        flex-flow: column;
+        small{
+            color:#444653;
+            margin-top: 6px;
+        }
+    }
+}
+#summary{
+    width: 940px;
+    text-align: left;
+    color: #fff;
+    background-color: #002068;
+    border-radius: 16px;
+    padding: 32px;
+    width: fit-content;
+    margin: 114px auto 64px auto;
+    h2{
+        padding-left: 24p;
+        margin-bottom: 16px;
+    }
+    div{
+        display: flex;
+        flex-flow: row nowrap;
+        gap: 24px;
+        div{
+            flex-flow: column nowrap;
+            gap: 16px;
+        }
+     }
+    .blue{
+        color: #8AA4FF;
+    }
+
+
+    #LEFT{
+        max-width: 494px;
+        padding-left: 12px;
+    }
+    #RIGHT{
+        max-width: 494px;
+        padding: 16px;
+        border: solid 1px #ffffff10;
+        border-radius: 8px;
+        background-color: #00164E20;
+    }
+}
+/* フッター (共通) */
+footer {
+    text-align: center;
+    padding: 5px;
+    background-color: #5789E8;
+    color: #fff;
+    font-size: 1.0rem;
+    min-height: 30px;
+}

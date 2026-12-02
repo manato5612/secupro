@@ -1,0 +1,61 @@
+{% extends "explanation_base.html" %}
+
+{% block title %}解説一覧 - SECU PRO{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/explanation_select.css')}}">
+{% endblock %}
+
+{% block content %}
+<section class="content-card">
+    <p class="intro-text">
+        セキュリティ対策って難しいと思っていませんか？<br>
+        インターネット上の自分の情報を守ることと、家に泥棒が入らないようにすることはよく似ています。<br>
+        自分の情報を守るために何をすればいいか、家の防犯に置き換えて説明します。
+    </p>
+
+    <nav class="button-grid">
+        <a href="{{ url_for('explanation.password_analysis')}}" class="menu-btn {% if 1 in read_ids and 2 in read_ids and 3 in read_ids %}is-read{% endif %}">
+            <span>鍵開け</span>
+            <div class="illust illust-key"></div>
+        </a>
+        <a href="{{ url_for('explanation.eavesdropping')}}" class="menu-btn {% if 4 in read_ids %}is-read{% endif %}">
+            <span>盗み聞き</span>
+            <div class="illust illust-listen"></div>
+        </a>
+        <a href="{{ url_for('explanation.misconduct_app')}}" class="menu-btn {% if 5 in read_ids %}is-read{% endif %}">
+            <span>筒抜け</span>
+            <div class="illust illust-transparent"></div>
+        </a>
+        <a href="{{ url_for('explanation.scareware')}}" class="menu-btn {% if 6 in read_ids %}is-read{% endif %}">
+            <span>脅し商法被害</span>
+            <div class="illust illust-box"></div>
+        </a>
+        <a href="{{ url_for('explanation.one_click')}}" class="menu-btn {% if 7 in read_ids %}is-read{% endif %}">
+            <span>一寸先は闇</span>
+            <div class="illust illust-darkness"></div>
+        </a>
+        
+        <a href="{{ url_for('explanation.drivebydownload')}}" class="menu-btn has-illust {% if 10 in read_ids %}is-read{% endif %}">
+            <span>知らぬ間に攻撃</span>
+            <div class="illust illust-town"></div>
+        </a>
+        <a href="{{ url_for('explanation.phishing')}}" class="menu-btn has-illust {% if 8 in read_ids %}is-read{% endif %}">
+            <span>呪いのメール</span>
+            <div class="illust illust-mail"></div>
+        </a>
+        <a href="{{ url_for('explanation.springboard')}}" class="menu-btn has-illust {% if 9 in read_ids %}is-read{% endif %}">
+            <span>詐欺代行オレオレ</span>
+            <div class="illust illust-police"></div>
+        </a>
+    </nav>
+    <div class="select_a">
+        <a href="{{ url_for('experience.index')}}" class="detail_explanation">体験へ</a>
+        <a href="{{ url_for('explanation.explanation_detail',target_id='none')}}" class="detail_explanation">用語解説</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src=""></script>
+{% endblock %}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECU PRO</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/destyle.css')}}">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/index.css')}}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=Shippori+Mincho&family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- 左下の郵便受け -->
+    <div class="mailbox-container">
+        <div class="mailbox-body">
+            <div class="mailbox-roof"></div>
+            <div class="mailbox-slot"></div>
+            <button class="btn-open">扉を開く</button>
+            <div class="mailbox-door">
+                <div class="mailbox-lock"></div>
+                <div class="logo-area">
+                    <img src="{{ url_for('static',filename='img/secupro_house.png')}}" alt="SECUPROのロゴ" class="logo-icon">
+                    <span class="logo-text">SECU PRO</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引き戸エリア -->
+    <div class="door-frame">
+        <div class="sliding-area">
+            <!-- 左の扉 -->
+            <div class="door-panel left-door" id="door-left">
+                <!-- スマートロック -->
+                <div class="lock-mount">
+                    <div class="lock-body" id="lock-body">
+                        <div class="display-screen"></div>
+                        <div class="keypad">
+                            <button>1</button><button>2</button><button>3</button>
+                            <button>4</button><button>5</button><button>6</button>
+                            <button>7</button><button>8</button><button>9</button>
+                            <button>*</button><button>0</button>
+                            <!-- <button>#</button> -->
+                            <button data-value="#" class="btn-enter">
+                                <span class="material-symbols-outlined">keyboard_return</span>
+                            </button>
+                        </div>
+                        <!-- つまみ部分 -->
+                        <div class="knob-container">
+                            <div class="knob-base"></div>
+                            <div class="door-knob"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-container">
+                    <div class="glass-pane"></div>
+                    <div class="glass-pane"></div>
+                </div>
+            </div>
+            <!-- 右の扉 -->
+            <div class="door-panel right-door" id="door-right">
+                <div class="glass-container">
+                    <div class="glass-pane"></div>
+                    <div class="glass-pane"></div>
+                </div>        
+            </div>
+        </div>
+    </div>
+
+    <!-- 右上の表札（ログイン） -->
+    {% if session.get("name") %}
+        <a href="{{ url_for('auth.logout')}}" class="nameplate">
+            <div class="nameplate-inner">
+                <div class="nameplate-text">{{ session.get("name") }}</div>
+                <div class="nameplate-sub">LOGOUT</div>
+            </div>
+        </a>
+    {% else %}
+        <a href="{{ url_for('auth.login_form')}}" class="nameplate">
+            <div class="nameplate-inner">
+                <div class="nameplate-text">ゲスト</div>
+                <div class="nameplate-sub">LOGIN</div>
+            </div>
+        </a>
+    {% endif %}
+
+    <div class="next-content" id="next-content">
+        <div class="content-box">
+                <div class="to-learn">
+                    <p>身の回りに潜むサイバー攻撃の手法と<br>対策を身近なものに例えた解説で<br>学びましょう</p>
+                    <a href="{{ url_for('explanation.explanation')}}" class="btn-learn">守り方を学ぶ 　<span class="material-symbols-outlined">arrow_forward</span></a>
+                </div>
+                <div class="to-experience">
+                    <p>本物そっくりの画面上に仕掛けられた<br>トラップを回避しながら情報を守るための<br>行動がとれるか確認しましょう</p>
+                    <a href="{{ url_for('experience.index')}}" class="btn-experience">体験する　<span class="material-symbols-outlined">arrow_forward</span></a>
+                </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/jquery-3.7.0.min.js') }}"></script>
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.keypad button');
+            const lockBody = document.querySelector('.lock-body');
+            const logoText = document.querySelector('.logo-text');
+            const doorLeft = document.getElementById('door-left');
+            const displayScreen = document.querySelector('.display-screen');
+            
+            let inputSequence = '';
+            const correctSequence = '1234#';
+
+            buttons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    // クリックされたボタンの文字を取得
+                    // const val = e.target.textContent;
+                    // ▼▼▼ 変更：クリックされた要素がアイコン(span)でもボタン自体(currentTaget)を指すようにする
+                    const targetBtn = e.currentTarget;
+                    
+                    // ▼▼▼ 変更：data-value属性があればそれを使い、なければテキストを使う
+                    // これにより、矢印ボタンを押してもプログラム上は「#」として扱われます
+                    const val = targetBtn.getAttribute('data-value') || targetBtn.textContent.trim();
+                    inputSequence += val;
+
+                    if (displayScreen) {
+                        displayScreen.textContent = inputSequence;
+                    }
+
+                    // 入力中の文字が、正解の文字列の前方一致になっているか
+                    if (correctSequence.startsWith(inputSequence)) {
+                        // 完全一致した場合のギミック
+                        if (inputSequence === correctSequence) {
+                            // 緑色に光らせて、テキストを変更
+                            if(displayScreen) displayScreen.textContent = 'OPEN';
+                            lockBody.style.borderColor = '#5ec954';
+                            lockBody.style.boxShadow = '0 0 25px rgba(94, 201, 84, 0.8)';
+                            logoText.textContent = 'Thank you！';
+                            // logoText.style.marginLeft = '60px';
+                            // logoText.style.fontSize = '32px';
+
+                            // ノブをひねる
+                            const knob = document.querySelector('.door-knob');
+                            knob.classList.add('knob-rotate');
+                            
+                            // 3秒後に元の状態にリセット
+                            setTimeout(() => {
+                                inputSequence = '';
+                                if(displayScreen) displayScreen.textContent = '';
+                                lockBody.style.borderColor = '#ccc';
+                                lockBody.style.boxShadow = '2px 5px 15px rgba(0,0,0,0.5)';
+                                // handle.classList.remove('handle-rotate');
+                                knob.classList.remove('knob-rotate');
+                            }, 3000);
+                        }
+                    } else {
+                        // 間違えた文字が押された場合
+                        inputSequence = '';
+                        
+                        if(displayScreen) displayScreen.textContent = 'ERR';
+                        lockBody.style.borderColor = '#e63946'; 
+                        setTimeout(() => {
+                            lockBody.style.borderColor = '#ccc';
+                            if(displayScreen) displayScreen.textContent = '';
+                        }, 300);
+                    }
+                    // if (inputSequence.endsWith('#')) {
+                    //     switch (inputSequence) {
+                    //         case '1234#':
+                    //             // 緑色に光らせて、テキストを変更
+                    //                 lockBody.style.borderColor = '#5ec954';
+                    //                 lockBody.style.boxShadow = '0 0 25px rgba(94, 201, 84, 0.8)';
+                    //                 logoText.textContent = 'Thank you！';
+                    //                 logoText.style.marginLeft = '60px';
+                    //                 // logoText.style.fontSize = '32px';
+                    //                 // btnLearn.style.display = 'block';
+
+                    //                 const handle = document.querySelector('.door-handle');
+                    //                 handle.classList.add('handle-rotate');
+                                    
+                    //                 // 3秒後に元の状態にリセット
+                    //                 setTimeout(() => {
+                    //                     inputSequence = '';
+                    //                     lockBody.style.borderColor = '#ccc';
+                    //                     lockBody.style.boxShadow = '2px 5px 15px rgba(0,0,0,0.5)';
+                    //                     // ドアノブを元に戻す
+                    //                     handle.classList.remove('handle-rotate');
+                    //                 }, 3000);
+                    //             break;
+                    //         case '9999#':
+                    //             logoText.textContent = 'Welcome！';
+                    //             break;
+                    //         default:
+                    //             // 間違えた文字が押された場合
+                    //             inputSequence = '';
+                                
+                    //             lockBody.style.borderColor = '#e63946';
+                    //             setTimeout(() => {
+                    //                 lockBody.style.borderColor = '#ccc';
+                    //             }, 300);
+                    //     }
+                    // }
+                });
+            });
+
+            // 扉を開くボタンを取得
+            const btnExperience = document.querySelector('.btn-open');
+            const nextContent = document.getElementById('next-content');
+            // ボタンがクリックされたら扉を開く
+            if (btnExperience) {
+                btnExperience.addEventListener('click', () => {
+                    // まずノブを回す
+                    const knob = document.querySelector('.door-knob');
+                    knob.classList.add('knob-rotate');
+
+                    // 0.8秒待ってからドアを開く
+                    setTimeout(() => {
+                        doorLeft.classList.add('open');
+
+                        // 3. ドアが開き始めてから1秒後に次の画面を出す
+                        setTimeout(() => {
+                            if(nextContent) {
+                                nextContent.classList.add('active');
+                            }
+                        }, 900);
+
+                    }, 800);
+                    
+        });
+    }
+        });
+    </script>
+</body>
+</html>

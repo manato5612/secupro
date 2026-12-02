@@ -1,0 +1,503 @@
+/* 変数定義 */
+:root {
+    --brand-blue: #5789E8;
+    --brand-yellow: #FFFCED;
+    --brand-text: #070033;
+}
+
+/* ベーススタイル */
+body {
+    font-family: "Kosugi Maru", sans-serif;
+    font-style: normal;
+    color: var(--brand-text);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* アイコンの基本スタイル */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+.header {
+    position: fixed;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
+    pointer-events: none;
+    padding: 1.5rem 2.5rem;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.header.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.header-inner {
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: flex-end;
+}
+.btn-start {
+    pointer-events: auto;
+    padding: 0.5rem 1.5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--brand-blue);
+    color: var(--brand-blue);
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(4px);
+    font-weight: 700;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+.btn-start:hover {
+    background-color: var(--brand-blue);
+    color: #fff;
+}
+
+/* スクロールダウン */
+.scroll-indicator {
+    position: fixed;
+    bottom: 10%;
+    left: 50%;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    animation: float 2.5s ease-in-out infinite;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.scroll-indicator.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0) translateX(-50%); }
+    50% { transform: translateY(8px) translateX(-50%); }
+}
+.scroll-icon-wrap {
+    width: 50px;
+    height: 50px;
+    background-color: var(--brand-yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    color: var(--brand-text);
+    position: absolute;
+    left: 0;
+    transform: translateX(-80%);
+}
+.scroll-text {
+    font-size: 20px;
+    color: var(--brand-text);
+    letter-spacing: 0.2em;
+    margin-left: 1.5rem;
+    white-space: nowrap;
+}
+
+/* スクロールアニメーション */
+.fade-up {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* テキストをアイコンより少し遅れて表示 */
+.col-right .fade-up {
+    transition-delay: 0.2s;
+}
+
+/* スクロリーテリング */
+.main-wrapper {
+    width: 100%;
+    background-color: var(--brand-yellow);
+}
+
+.split-layout {
+    display: flex;
+    width: 100%;
+    align-items: flex-start;
+}
+
+/* 左側（固定エリア） */
+.left-pane {
+    width: 50%;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    background-color: var(--brand-blue);
+    overflow: hidden;
+}
+
+/* 右側（スクロールエリア） */
+.right-pane {
+    width: 50%;
+}
+
+/* 左側の切り替わるビジュアル */
+.visual-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+    transform: translateY(30px) scale(0.95);
+}
+.visual-content.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* 右側のテキストセクション */
+.content-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 7rem;
+}
+
+/*  各セクション固有のスタイル  */
+/* Hero */
+.hero-img { 
+    width: 16rem; 
+    object-fit: contain; 
+}
+.hero-title { 
+    font-family: 'Quicksand', sans-serif;
+    font-size: 70px; 
+    font-weight: 700; 
+    letter-spacing: 0.1em; 
+    color: var(--brand-text); 
+}
+
+/* ネットの危険 */
+.icon-large { 
+    color: var(--brand-yellow); 
+    font-size: 16rem; 
+}
+.title-catch { 
+    font-size: 36px; 
+    font-weight: 700; 
+    line-height: 2; 
+    letter-spacing: 0.05em; 
+}
+.text-blue { 
+    color: var(--brand-blue); 
+    font-family: "Kosugi Maru", sans-serif;
+    font-style: normal;
+}
+
+/* こんなこと思ってない？ */
+.icon-scatter { 
+    position: relative; 
+    width: 20rem; 
+    height: 20rem; 
+}
+.icon-scatter .material-symbols-outlined { 
+    color: var(--brand-yellow); 
+    position: absolute; 
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.is-1 { 
+    font-size: 10rem; 
+    top: -15%; 
+    left: -15%; 
+    transform: translateY(20px);
+}
+.is-2 { 
+    font-size: 10rem; 
+    top: 45%; 
+    right: -10%; 
+    transform: translateY(calc(-50% + 20px));
+}
+.is-3 { 
+    font-size: 10rem; 
+    bottom: -30%; 
+    left: 0; 
+    transform: translateY(20px);
+}
+
+/* 左側アイコンの順番表示 */
+#vis-3.is-active .icon-scatter .is-1 { 
+    transition-delay: 1.0s; 
+    opacity: 1; 
+    transform: translateY(0);
+}
+#vis-3.is-active .icon-scatter .is-2 { 
+    transition-delay: 1.8s; 
+    opacity: 1; 
+    transform: translateY(-50%); 
+}
+#vis-3.is-active .icon-scatter .is-3 { 
+    transition-delay: 2.6s; 
+    opacity: 1; 
+    transform: translateY(0);
+}
+.section-title { 
+    font-size: 36px; 
+    font-weight: 700; 
+    letter-spacing: 0.05em; 
+    margin-bottom: 2rem; 
+}
+.trouble-list p { 
+    margin-bottom: 1rem; 
+    font-size: 24px; 
+}
+.solution-text { 
+    color: var(--brand-text); 
+    font-weight: 700; 
+    font-size: 36px; 
+    letter-spacing: 0.05em; 
+    margin-top: 2rem; 
+}
+.solution-text-blue { 
+    color: var(--brand-blue); 
+    font-family: 'Quicksand', sans-serif;
+    font-style: normal;
+}
+/* 右側テキストの同期アニメーション */
+.sync-text {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.content-section.is-centered .sync-text.step-1 { 
+    transition-delay: 1.0s; 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+.content-section.is-centered .sync-text.step-2 { 
+    transition-delay: 1.8s; 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+.content-section.is-centered .sync-text.step-3 { 
+    transition-delay: 2.6s; 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+.content-section.is-centered .sync-text.step-4 { 
+    transition-delay: 3.5s; 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+
+/* 横スクロール（スライダー）用レイアウト */
+.slider-section {
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+.slider-viewport {
+    width: 100%;
+    flex: 1;
+    display: flex;
+}
+.slider-track {
+    display: flex;
+    width: 200%;
+    flex-shrink: 0;
+    transition: transform 0.5s ease-in-out;
+    will-change: transform;
+}
+.slider-panel {
+    width: 50%;
+    flex-shrink: 0; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 6rem;
+}
+/* 横スクロール用のページネーション */
+.horizontal-pagination {
+    position: absolute;
+    bottom: 4rem; 
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    z-index: 10;
+}
+.horizontal-pagination.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+.horizontal-pagination .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+    border: none;
+}
+.horizontal-pagination .dot:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.1);
+}
+.horizontal-pagination .dot.active {
+    background-color: #fff;
+    transform: scale(1.3);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+/* 解説・体験part共通 */
+.part-label { 
+    font-size: 36px; 
+    letter-spacing: 0.1em; 
+    margin-bottom: 1rem; 
+    display: inline-block; 
+    border-bottom: 2px solid var(--brand-blue);
+}
+.part-title { 
+    font-size: 36px; 
+    font-weight: 700; 
+    letter-spacing: 0.05em; 
+    margin-bottom: 20px;
+}
+.part-desc { 
+    font-size: 24px; 
+    color: var(--brand-text); 
+}
+
+/* 体験partのグリッド */
+.icon-grid { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 5rem; 
+}
+.icon-grid .material-symbols-outlined { 
+    color: var(--brand-yellow); 
+    font-size: 7rem; 
+    display: flex; 
+    justify-content: center; 
+}
+
+/* 遊び方 */
+.visual-content.align-bottom { 
+    align-items: flex-end; 
+    padding-bottom: 15vh; 
+    padding-right: 20%;
+    overflow-x: hidden;
+}
+.howto-img { 
+    width: 120%; 
+    max-width: none; 
+    margin-left: -20%; 
+    object-fit: contain; 
+    object-position: bottom left; 
+    /* max-width: 28rem;  */
+    border-radius: 30px; 
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); 
+}
+
+.step-item { 
+    margin-bottom: 1.5rem; 
+}
+.step-title { 
+    color: var(--brand-blue);
+    font-size: 30px; 
+    font-weight: 700; 
+    letter-spacing: 0.05em; 
+    margin-bottom: 0.5rem; 
+}
+.step-desc { 
+    font-size: 22px; 
+    color: var(--brand-text); 
+}
+
+/* ボトムセクション */
+.bottom-section { 
+    background-color: var(--brand-yellow); 
+    padding: 15vh 1.5rem; 
+    text-align: center; 
+    width: 100%; 
+    height: calc(100vh - 100px);
+}
+.bottom-title { 
+    font-size: 64px; 
+    font-weight: 700; 
+    margin-bottom: 1.5rem; 
+    line-height: 1.6; 
+    letter-spacing: 0.05em; 
+    color: var(--brand-text); 
+}
+.bottom-desc { 
+    font-size: 24px; 
+    margin-bottom: 2rem; 
+    color: var(--brand-text); 
+}
+.bracket-btn-wrap { 
+    display: inline-flex; 
+    position: relative; 
+    align-items: center; 
+    justify-content: center; 
+    padding: 0 1rem; 
+    cursor: pointer; 
+    transition: opacity 0.3s; 
+    border: 2px solid var(--brand-blue);
+    border-radius: 20px;
+    margin-bottom: 1rem;
+}
+.bracket-btn-wrap:hover { 
+    background-color: var(--brand-blue); 
+}
+.bracket-btn-text { 
+    padding: 1rem 3rem; 
+    color: var(--brand-blue); 
+    font-weight: 700; 
+    letter-spacing: 0.2em; 
+    font-size: 24px; 
+}
+.bracket-btn-text:hover{
+    color: white;
+}
+.note-text { 
+    font-size: 20px; 
+    color: #6B7280; 
+    margin-top: 1rem; 
+    letter-spacing: 0.05em; 
+}
+
+
+.footer { 
+    background-color: var(--brand-blue); 
+    color: white; 
+    text-align: center; 
+    padding: 2rem 0; 
+    font-size: 10px; 
+    letter-spacing: 0.1em; 
+    width: 100%; 
+    height: 100px;
+}
+
+.footer p {
+    margin-bottom: 5px;
+}

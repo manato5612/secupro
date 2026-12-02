@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ログイン - SECU PRO</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/destyle.css')}}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/auth.css')}}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <a href="{{ url_for('index')}}"><img src="{{ url_for('static',filename='img/secupro.png')}}" alt="SECUPROのロゴ"></a>
+    </header>
+    <main>
+        <a href="{{ request.args.get('next', url_for('index')) }}" class="back">
+            <span class="material-symbols-outlined">arrow_back_ios</span> 戻る
+        </a>
+        <h1>ログイン</h1>
+        <form action="{{url_for('auth.login_form')}}" method="POST">
+            {% if errors and errors.ret %}
+                <p class="error">{{ errors.ret }}</p>
+            {% endif %}
+            <input type="hidden" name="next" value="{{ next_url or request.args.get('next', '') }}">
+            <label>
+                アカウント名
+                <input id="login_name" type="text" name="name" placeholder="アカウント名を入力してください" minlength='1' maxlength='20' required>
+            </label>
+            <label>
+                パスワード
+                <input id="login_pw" type="password" name="password" placeholder="パスワードを入力してください" minlength='12' maxlength='20' required>
+            </label>
+            <button type="submit" class="submit">ログイン</button>
+
+        </form>
+        <a href="{{ url_for('auth.user_register', next=request.args.get('next')) }}" class="to_register">アカウント作成はこちら</a>
+    </main>
+    <footer>
+        <small>SECU PRO 2026</small>
+    </footer>
+</body>
+</html>

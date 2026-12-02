@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アカウント作成 - SECU PRO</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/destyle.css')}}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/auth.css')}}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <a href="{{ url_for('index')}}"><img src="{{ url_for('static',filename='img/secupro.png')}}" alt="SECUPROのロゴ"></a>
+    </header>
+    <main>
+        <a href="{{ url_for('auth.login_form')}}" class="back"><span class="material-symbols-outlined">arrow_back_ios</span> ログイン画面へ</a>
+        <h1>アカウント作成</h1>
+        <h2>アカウントを作成することで実績の保存ができます。</h2>
+
+        <form id="register_form" action="{{url_for('auth.user_register')}}" method="POST">
+            <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
+            <label>
+                アカウント名
+                <input id="register_name" type="text" name="name" placeholder="アカウント名を入力してください" minlength='1' maxlength='20' required>
+                {% if errors and errors.name_ret %}
+                    <p class="error">{{ errors.name_ret }}</p>
+                {% endif %}
+                <p id="name-client-error" class="error" style="display: none;"></p>
+                <p>他のユーザーと同じアカウント名は使えません。</p>
+                <p>登録後は変更できません。</p>
+                <p>半角英字小文字と数字のみ使用できます。</p>
+                <p>1～20文字で入力してください。</p>
+            </label>
+            <label>
+                パスワード
+                <input id="register_pw" type="password" name="password" placeholder="パスワードを入力してください" minlength='12' maxlength='20' required>
+                <p id="pw-client-error" class="error" style="display: none;"></p>
+                <p>半角英数字のみ使用できます。</p>
+                <p>12～20文字で入力してください。</p>
+                <p>英字大文字と数字をそれぞれ1文字以上使用してください。</p>
+                <p>登録後は変更できませんので忘れないようにしてください。</p>
+            </label>
+            <label>
+                パスワード確認
+                <input id="register_pw_confirm" type="password" name="password_confirm" placeholder="確認のためパスワードを再入力してください" minlength='12' maxlength='20' required>
+                <p id="confirm-client-error" class="error" style="display: none;"></p>
+            </label>
+            <button type="submit" class="submit">登録</button>
+
+        </form>
+    </main>
+    <footer>
+        <small>SECU PRO 2026</small>
+    </footer>
+    <script src="{{ url_for('static', filename='js/user_register.js') }}"></script>
+</body>
+</html>

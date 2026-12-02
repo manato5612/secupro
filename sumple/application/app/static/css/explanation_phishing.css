@@ -1,0 +1,41 @@
+/* 画像をまとめる箱 */
+.image-box {
+    position: relative;
+    width: 450px;
+    height: 450px;
+    margin-bottom: 20px;
+}
+
+/* 箱の中の画像共通設定 */
+.image-box img {
+    position: absolute; 
+    width: 100%; 
+    height: auto;
+    transition: all 0.5s ease;
+}
+
+/* 1枚目の画像の位置 */
+#image1 {
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* 2枚目の画像の位置（斜めにずらす） */
+#image2 {
+    top: 150px;
+    left: 150px;
+    z-index: 2; 
+}
+
+.letters{
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 50px 0;
+}
+
+.letters img{
+    padding-top: 20px;
+}

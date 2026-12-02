@@ -1,0 +1,57 @@
+<!-- 診断結果画面用テンプレート これを複製して作ってください -->
+<!-- 書き方わからなければ experience_malfEndXX 参照 -->
+ 
+<!-- 改行したい場合は自分で block内に適時 <br> を挟んで -->
+<!-- 診断結果画面を作る上でexperience.py に新しく checks と imgs という配列を作成しています -->
+<!-- それらの説明はexperience.py に記載しているので ctrl + f とかで探して確認してください -->
+<!-- ----------------------------------------------------------- -->
+{% extends 'experience/experience_result_base.html' %}
+
+
+<!-- タイトル (ハイフンの間に自分のシナリオ名を入れて) -->
+{% block title %}診断結果 -  - SECU PRO{% endblock %}
+
+<!-- 診断結果部分 -->
+<!-- failの診断結果 -->
+{% block evaluation_fail %}{% endblock %}
+
+<!-- fail診断結果の詳細 -->
+{% block detail_fail %}{% endblock %}
+
+<!--warningの診断結果 -->
+{% block evaluation_warning %}{% endblock %}
+
+<!-- warning診断結果の詳細 -->
+{% block detail_warning %}{% endblock %}
+
+<!-- successの診断結果 -->
+{% block evaluation_success %}{% endblock %}
+
+<!-- success診断結果の詳細 -->
+{% block detail_success %}{% endblock %}
+
+<!-- ---------------------------------------------------------------- -->
+<!-- まとめ部分 -->
+<!-- まとめのタイトル -->
+{% block summary %}{% endblock %}
+
+<!-- まとめ左側の青文字 -->
+{% block blue_L%}{% endblock %}
+
+<!-- まとめ左側の白文字 (ここだけ自分で必要な項目数の<li>を作ってください) -->
+{% block white_L %}
+<li></li>
+<li></li>
+{% endblock %}
+
+<!-- まとめ右側の白文字 -->
+{% block white_R %}{% endblock %}
+
+<!-- まとめ右側の青文字 -->
+{% block blue_R %}{% endblock %}
+
+
+<!-- 解説ページへのボタンリンク -->
+ <!-- シナリオに対応した解説ページの名前を入れて(explanationフォルダ内のやつ) -->
+  <!-- 注意: 遷移はexplanation.py内の関数を呼び出して行うためうまくいかない場合はそっちの呼び出し関数を確認して -->
+ {% block explanation_link %}{% endblock %}
