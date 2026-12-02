@@ -214,19 +214,19 @@ def scareware(result):
 # ランサムウェア
 @experience_bp.route('/ransom_demand/<result>', methods=['GET', 'POST'])
 def ransom_demand(result):
-    flgs = request.args.get("flgs").split(",")
+    flgs_param = request.args.get("flgs")
+    flgs = flgs_param.split(",") if flgs_param else []
   
     checks = [
     {"result": False,"title": "信頼できる配布元を利用", "detail": "公式ストアを利用しました。"},
     {"result": False,"title": "安全にダウンロード", "detail": "安全な方法でソフトウェアをダウンロードしました。"}
     ]
     # 代入
-    for i,flg in enumerate(flgs):
+    for i, flg in enumerate(flgs):
+        if i >= len(checks):
+            break
         # 'true'と'false'も文字列型のため変換する
-        if flg == "true":
-            checks[i]["result"] = True
-        else:
-            checks[i]["result"] = False
+        checks[i]["result"] = (flg == "true")
                
     images = ["1.png", "2.png"]
     user_name = session.get('name')

@@ -4,6 +4,7 @@
 # ==========================================================
 import os
 import platform
+import secrets
 
 
 
@@ -11,7 +12,7 @@ import platform
 
 class Config:
     os_name = platform.system()
-    SECRET_KEY = os.environ.get('SECRET_KEY') or 'secret_key_py24'
+    SECRET_KEY = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
     DB_DATABASE = "secupro_db"
 
     if os_name == 'Windows':

@@ -1,7 +1,24 @@
-__pycache__
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.json
+*.pem
+*.key
+*firebase-adminsdk*.json
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Build / CSS maps
 explanation_drivebydownload.scss
 explanation_drivebydownload.css.map
-.venv
-.env
-*json
-.DS_Store
